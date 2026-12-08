@@ -120,3 +120,25 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - `PageHero compact` shortens the hero on phones for listing pages (`/tours`) so filters show on the first screen.
 - Phone LCP experiments that made it worse, do not repeat: Geist `preload: false` (LCP 3.3s, score 92) and `experimental.inlineCss` (FCP 0.9s but LCP 3.3s). Baseline stays 93–94 / LCP 3.1–3.2s simulated; the remaining gap needs a hero redesign.
 - The rtk hook rewrites `npx next start` into a filtered wrapper that never starts a server; start the preview with `./node_modules/.bin/next start -p 3101`. Audit tools can be installed anywhere and passed via `AUDIT_TOOLS`.
+
+## Rebrand discovery (2026-11-16)
+
+- The owner requested a complete visual rebrand and selected the Quiet premium direction (midnight blue, pale stone, refined type, expansive photography). The owner explicitly clarified that **Kiwi Globe Tours is the brand name** and asked to focus on the logo first. Keep that name. The assistant's “Still South” naming proposal was a misinterpretation, not an approved requirement; its design brief and logo studies are superseded. Earlier visual-direction notes do not prohibit the requested visual replacement. No application changes were made during discovery.
+- `src/config/site.ts` is not the sole brand source despite its header comment. `getSiteSettings()` in `src/lib/content.ts` returns the database singleton's name, logo, copy and contact fields when present; config/default changes alone will not replace those live values. Explicit old-name/domain references also exist in metadata, API email copy, admin UI and email-job modules. Audit all of these when implementing a chosen identity.
+- Existing contact channels and domain configuration are operational values. A proposed new name does not establish a working replacement mailbox, domain or social account; keep real contact destinations until replacements are configured.
+- Logo refinement: the owner explicitly asked for a kiwi bird inside the wording, then rejected the bird-in-o serif treatment. The latest unapproved alternative integrates a kiwi profile into the K of a sans-serif Kiwi wordmark, with GLOBE TOURS beneath. Generated logo sheets remain unapproved concepts, not production vector assets; do not infer approval or deploy them from requests to refine them.
+
+## Homepage review (2026-12-05)
+
+- The local preview can render no tours when PostgreSQL at `/tmp:5432` is stopped. `getTours()` then returns an empty list with demo fallback disabled. Do not treat this as proof that the live CMS has no published tours or enable bundled content silently. The homepage and tour listing should offer an honest enquiry path in this state.
+- The image in the third cinematic hero chapter is Arthur's Pass, and its link leads to the Christchurch destination. Label the chapter accordingly; do not describe it as Aoraki/Mackenzie with that image.
+- Keep the homepage route to bookable tours prominent. A separate accordion gallery duplicated the hero and island panels and delayed the practical links, so the current homepage uses two island panels after the tours section instead.
+- The homepage previously placed a long multi-day route builder immediately after day-tour and island sections. The owner has explicitly described the core offering as same-day outings; keep the homepage focused on those. Multi-day routes still exist elsewhere in this working tree and need a separate product-scope decision before any site-wide removal.
+
+## Public design revision (2026-12-05)
+
+- This supersedes the static hero chapters above. The opening photo comes from site settings. Subsequent views link to published tours. The native GET finder uses the same destination strings as ToursExplorer. Duration choices come from the current catalogue.
+- Use PageHero plain for forms, maps and reference pages. Keep landscape photography for place pages. Use font-display for the Barlow family, not an ambiguous Tailwind font variable.
+- The legacy multi-day URL temporarily redirects to /tours via next.config.ts. Its source remains available. CMS destination aliases with their own records take precedence over generic Christchurch information.
+- Local Homebrew postgresql@14 can be started with brew services run postgresql@14 without seeding. Check /api/health and actual tour content before browser audits.
+- Railway CLI releases must include public/images. A direct upload from an allowlisted staging directory with --path-as-root includes uncommitted app files without sending local credentials or audit outputs. This does not update main, so a subsequent Git deployment may replace the CLI release.

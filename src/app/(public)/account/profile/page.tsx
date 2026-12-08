@@ -76,7 +76,7 @@ export default function ProfilePage() {
     }
   }
 
-  const field = "w-full rounded-lg border border-[#202b2640] px-3 py-2.5 text-sm focus:border-foreground focus:outline-none";
+  const field = "w-full rounded-[2px] border border-[var(--line)] bg-[var(--card-bg)] px-3 py-2.5 text-base sm:text-sm text-[var(--fg)] focus:border-[var(--accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]";
 
   if (loading) {
     return <div className="mx-auto max-w-lg px-4 py-20 text-center text-sm text-foreground/75">Loading…</div>;
@@ -84,11 +84,11 @@ export default function ProfilePage() {
 
   return (
     <div className="mx-auto max-w-lg px-4 py-12 sm:px-6">
-      <Link href="/account/bookings" className="text-sm text-brand-600 hover:underline">
-        ← My bookings
+      <Link href="/account/bookings" className="text-sm text-[var(--accent)] hover:underline">
+        My bookings
       </Link>
 
-      <h1 className="mt-6 font-serif text-3xl font-semibold text-foreground">Travel preferences</h1>
+      <h1 className="mt-6 font-display text-4xl font-normal text-[var(--fg)]">Travel preferences</h1>
       <p className="mt-1 text-sm text-foreground/75">
         Help us personalise your experience and send you relevant offers.
       </p>
@@ -114,10 +114,10 @@ export default function ProfilePage() {
                   key={s.key}
                   type="button"
                   onClick={() => toggleStyle(s.key)}
-                  className={`rounded-full border px-4 py-1.5 text-sm font-medium transition ${
+                  className={`rounded-[2px] border px-4 py-1.5 text-sm font-medium transition ${
                     active
-                      ? "border-brand-600 bg-brand-600 text-white"
-                      : "border-[#202b2640] text-foreground/75 hover:border-brand-400"
+                      ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-fg)]"
+                      : "border-[var(--line)] text-[var(--fg-muted)] hover:border-[var(--accent)]"
                   }`}
                 >
                   {s.label}
@@ -137,10 +137,10 @@ export default function ProfilePage() {
                   key={g}
                   type="button"
                   onClick={() => { setProfile((p) => ({ ...p, groupType: active ? null : g })); setSaved(false); }}
-                  className={`rounded-full border px-4 py-1.5 text-sm font-medium capitalize transition ${
+                  className={`rounded-[2px] border px-4 py-1.5 text-sm font-medium capitalize transition ${
                     active
-                      ? "border-brand-600 bg-brand-600 text-white"
-                      : "border-[#202b2640] text-foreground/75 hover:border-brand-400"
+                      ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-fg)]"
+                      : "border-[var(--line)] text-[var(--fg-muted)] hover:border-[var(--accent)]"
                   }`}
                 >
                   {g}
@@ -160,10 +160,10 @@ export default function ProfilePage() {
                   key={a}
                   type="button"
                   onClick={() => { setProfile((p) => ({ ...p, ageGroup: active ? null : a })); setSaved(false); }}
-                  className={`rounded-full border px-4 py-1.5 text-sm font-medium transition ${
+                  className={`rounded-[2px] border px-4 py-1.5 text-sm font-medium transition ${
                     active
-                      ? "border-brand-600 bg-brand-600 text-white"
-                      : "border-[#202b2640] text-foreground/75 hover:border-brand-400"
+                      ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-fg)]"
+                      : "border-[var(--line)] text-[var(--fg-muted)] hover:border-[var(--accent)]"
                   }`}
                 >
                   {a}
@@ -187,11 +187,11 @@ export default function ProfilePage() {
           </select>
         </div>
 
-        <div className="space-y-3 rounded-xl border border-[#202b2626] bg-[#eeede6]/50 p-4">
+        <div className="space-y-3 border border-[var(--line)] bg-[var(--bg-soft)]/50 p-4">
           <label className="flex cursor-pointer items-center gap-3">
             <input
               type="checkbox"
-              className="h-4 w-4 rounded border-[#202b2640] text-brand-600"
+              className="h-4 w-4 rounded-[2px] border-[var(--line)] text-[var(--accent)]"
               checked={profile.isCruisePassenger ?? false}
               onChange={(e) => { setProfile((p) => ({ ...p, isCruisePassenger: e.target.checked })); setSaved(false); }}
             />
@@ -200,7 +200,7 @@ export default function ProfilePage() {
           <label className="flex cursor-pointer items-center gap-3">
             <input
               type="checkbox"
-              className="h-4 w-4 rounded border-[#202b2640] text-brand-600"
+              className="h-4 w-4 rounded-[2px] border-[var(--line)] text-[var(--accent)]"
               checked={profile.marketingConsent ?? false}
               onChange={(e) => { setProfile((p) => ({ ...p, marketingConsent: e.target.checked })); setSaved(false); }}
             />
@@ -216,11 +216,11 @@ export default function ProfilePage() {
           <button
             type="submit"
             disabled={saving}
-            className="rounded-full bg-brand-600 px-7 py-3 font-semibold text-white transition hover:bg-brand-700 disabled:opacity-50"
+            className="anz-btn anz-btn-solid disabled:opacity-50"
           >
             {saving ? "Saving…" : "Save preferences"}
           </button>
-          {saved && <span className="text-sm text-teal-700">Preferences saved!</span>}
+          {saved && <span className="text-sm text-[var(--accent)]">Preferences saved.</span>}
         </div>
       </form>
     </div>

@@ -38,15 +38,14 @@ export default function SurveyPage() {
   if (done) {
     return (
       <div className="mx-auto max-w-md px-4 py-20 text-center sm:px-6">
-        <div className="text-5xl">{rating >= 5 ? "🌟" : "🙏"}</div>
-        <h1 className="mt-4 font-serif text-2xl font-semibold text-foreground">Thank you!</h1>
+        <h1 className="font-display text-3xl font-normal text-[var(--fg)]">Thank you for your feedback</h1>
         <p className="mt-3 text-sm text-foreground/75">
           {rating >= 5
-            ? "We're thrilled you had a great time! We'll send you a link to share your experience online."
-            : "Your feedback helps us improve. We truly appreciate you taking the time."}
+            ? "We appreciate you taking a moment to rate your day. We will send a link if you would like to share a brief public review."
+            : "Your feedback helps us improve. We appreciate you taking the time."}
         </p>
-        <Link href="/tours" className="mt-6 inline-block text-sm font-semibold text-brand-600 hover:underline">
-          Browse more tours →
+        <Link href="/tours" className="mt-6 inline-block text-sm font-semibold text-[var(--accent)] hover:underline">
+          Browse more tours
         </Link>
       </div>
     );
@@ -56,7 +55,7 @@ export default function SurveyPage() {
 
   return (
     <div className="mx-auto max-w-lg px-4 py-16 sm:px-6">
-      <h1 className="font-serif text-3xl font-semibold text-foreground">How was your tour?</h1>
+      <h1 className="font-display text-4xl font-normal text-[var(--fg)]">How was your tour?</h1>
       <p className="mt-2 text-sm text-foreground/75">
         Your feedback takes less than a minute and helps us and other travellers.
       </p>
@@ -73,8 +72,8 @@ export default function SurveyPage() {
                 onClick={() => setRating(n)}
                 onMouseEnter={() => setHovered(n)}
                 onMouseLeave={() => setHovered(0)}
-                className={`text-4xl transition-transform hover:scale-110 ${
-                  n <= display ? "text-gold-500" : "text-ivory-300"
+                className={`text-4xl transition-colors ${
+                  n <= display ? "text-[var(--accent)]" : "text-[var(--fg-dim)] opacity-45"
                 }`}
                 aria-label={`${n} star${n !== 1 ? "s" : ""}`}
               >
@@ -84,7 +83,7 @@ export default function SurveyPage() {
           </div>
           {display > 0 && (
             <p className="mt-2 text-sm text-foreground/75">
-              {["", "Poor", "Fair", "Good", "Great", "Excellent!"][display]}
+              {["", "Poor", "Fair", "Good", "Great", "Excellent"][display]}
             </p>
           )}
         </div>
@@ -98,13 +97,13 @@ export default function SurveyPage() {
                 key={String(v)}
                 type="button"
                 onClick={() => setWouldReturn(v)}
-                className={`rounded-full border px-5 py-2 text-sm font-medium transition ${
+                className={`rounded-[2px] border px-5 py-2 text-sm font-medium transition ${
                   wouldReturn === v
-                    ? "border-brand-600 bg-brand-600 text-white"
-                    : "border-[#202b2640] text-foreground/75 hover:border-brand-400"
+                    ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-fg)]"
+                    : "border-[var(--line)] text-[var(--fg-muted)] hover:border-[var(--accent)]"
                 }`}
               >
-                {v ? "Yes, definitely!" : "Probably not"}
+                {v ? "Yes, I would" : "Probably not"}
               </button>
             ))}
           </div>
@@ -116,7 +115,7 @@ export default function SurveyPage() {
             Tell us more <span className="font-normal text-foreground/75">(optional)</span>
           </label>
           <textarea
-            className="w-full rounded-lg border border-[#202b2640] px-3 py-2.5 text-sm focus:border-foreground focus:outline-none"
+            className="w-full rounded-[2px] border border-[var(--line)] bg-[var(--card-bg)] px-3 py-2.5 text-base sm:text-sm text-[var(--fg)] focus:border-[var(--accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             rows={4}
             placeholder="What was the highlight of your day? Any suggestions for improvement?"
             value={feedback}
@@ -129,7 +128,7 @@ export default function SurveyPage() {
         <button
           type="submit"
           disabled={submitting || !rating}
-          className="w-full rounded-full bg-brand-600 px-6 py-3 font-semibold text-white transition hover:bg-brand-700 disabled:opacity-50"
+          className="anz-btn anz-btn-solid w-full justify-center disabled:opacity-50"
         >
           {submitting ? "Submitting…" : "Submit feedback"}
         </button>

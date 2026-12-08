@@ -1,1 +1,10 @@
-public/images
+.env*
+.next
+node_modules
+outputs
+.worktrees
+.vercel
+.gstack
+.claude
+.kilo
+.unslop-anything

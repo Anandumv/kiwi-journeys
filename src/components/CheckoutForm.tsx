@@ -32,7 +32,7 @@ function ContactFields({
   contact: { fullName: string; email: string; phone: string; notes: string };
   setContact: (c: typeof contact) => void;
 }) {
-  const field = "w-full rounded-lg border border-[#202b2640] px-3 py-2.5 text-sm focus:border-foreground focus:outline-none";
+  const field = "w-full rounded-xl border border-[var(--line)] bg-[var(--bg)] px-4 py-2.5 text-base sm:text-sm text-[var(--fg)] placeholder:text-[var(--fg-dim)] focus:border-[var(--secondary)] focus:outline-none";
   return (
     <div className="space-y-3">
       <div className="grid gap-3 sm:grid-cols-2">
@@ -192,7 +192,8 @@ function PaymentInner({
         <h2 className="text-lg font-semibold text-foreground">Promo code</h2>
         <div className="mt-3 flex gap-2">
           <input
-            className="flex-1 rounded-lg border border-[#202b2640] px-3 py-2.5 text-sm focus:border-foreground focus:outline-none"
+            aria-label="Promo code"
+            className="flex-1 rounded-xl border border-[var(--line)] bg-[var(--bg)] px-4 py-2.5 text-base sm:text-sm text-[var(--fg)] focus:border-[var(--secondary)] focus:outline-none"
             placeholder="Enter code"
             value={promoCode}
             onChange={(e) => { setPromoCode(e.target.value.toUpperCase()); setPromoResult(null); }}
@@ -201,13 +202,13 @@ function PaymentInner({
             type="button"
             onClick={applyPromo}
             disabled={applyingPromo || !promoCode.trim()}
-            className="rounded-lg border border-[#202b2640] px-4 py-2.5 text-sm font-semibold text-brand-700 transition hover:bg-[#eeede6] disabled:opacity-50"
+            className="rounded-full border border-[var(--line)] bg-[var(--bg-paper)] px-5 py-2.5 text-xs font-bold text-[var(--secondary)] transition hover:border-[var(--secondary)] hover:bg-[var(--bg-soft)] disabled:opacity-50"
           >
             {applyingPromo ? "…" : "Apply"}
           </button>
         </div>
         {promoResult && (
-          <p className={`mt-2 text-sm ${promoResult.valid ? "text-teal-700" : "text-red-600"}`}>
+          <p className={`mt-2 text-sm ${promoResult.valid ? "text-[var(--accent)]" : "text-red-600"}`}>
             {promoResult.message}
           </p>
         )}
@@ -217,7 +218,8 @@ function PaymentInner({
         <h2 className="text-lg font-semibold text-foreground">Gift voucher</h2>
         <div className="mt-3 flex gap-2">
           <input
-            className="flex-1 rounded-lg border border-[#202b2640] px-3 py-2.5 text-sm focus:border-foreground focus:outline-none"
+            aria-label="Gift voucher code"
+            className="flex-1 rounded-xl border border-[var(--line)] bg-[var(--bg)] px-4 py-2.5 text-base sm:text-sm text-[var(--fg)] focus:border-[var(--secondary)] focus:outline-none"
             placeholder="GV-XXXXXXXX"
             value={giftVoucherCode}
             onChange={(e) => { setGiftVoucherCode(e.target.value.toUpperCase()); setVoucherResult(null); }}
@@ -226,30 +228,30 @@ function PaymentInner({
             type="button"
             onClick={applyVoucher}
             disabled={applyingVoucher || !giftVoucherCode.trim()}
-            className="rounded-lg border border-[#202b2640] px-4 py-2.5 text-sm font-semibold text-brand-700 transition hover:bg-[#eeede6] disabled:opacity-50"
+            className="rounded-full border border-[var(--line)] bg-[var(--bg-paper)] px-5 py-2.5 text-xs font-bold text-[var(--secondary)] transition hover:border-[var(--secondary)] hover:bg-[var(--bg-soft)] disabled:opacity-50"
           >
             {applyingVoucher ? "…" : "Apply"}
           </button>
         </div>
         {voucherResult && (
-          <p className={`mt-2 text-sm ${voucherResult.valid ? "text-teal-700" : "text-red-600"}`}>
+          <p className={`mt-2 text-sm ${voucherResult.valid ? "text-[var(--accent)]" : "text-red-600"}`}>
             {voucherResult.message}
           </p>
         )}
       </div>
 
       <div>
-        <h2 className="text-lg font-semibold text-foreground">Payment</h2>
-        <div className="mt-3 rounded-xl border border-[#202b2626] p-4">
+        <h2 className="text-lg font-semibold text-[var(--fg)]">Payment</h2>
+        <div className="mt-3 rounded-xl border border-[var(--line)] bg-white p-4 text-[#181C1D]">
           <PaymentElement />
         </div>
       </div>
 
-      <div className="space-y-3 rounded-xl border border-[#202b2626] bg-[#eeede6]/50 p-4">
+      <div className="space-y-3 rounded-2xl border border-[var(--line)] bg-[var(--bg-soft)] p-5">
         <label className="flex cursor-pointer items-start gap-3">
           <input
             type="checkbox"
-            className="mt-0.5 h-4 w-4 rounded border-[#202b2640] text-brand-600 focus:ring-brand-500"
+            className="mt-0.5 h-4 w-4 rounded-[2px] border-[var(--line)] text-[var(--accent)]"
             checked={marketingConsent}
             onChange={(e) => setMarketingConsent(e.target.checked)}
           />
@@ -260,17 +262,17 @@ function PaymentInner({
         <label className="flex cursor-pointer items-start gap-3">
           <input
             type="checkbox"
-            className="mt-0.5 h-4 w-4 rounded border-[#202b2640] text-brand-600 focus:ring-brand-500"
+            className="mt-0.5 h-4 w-4 rounded-[2px] border-[var(--line)] text-[var(--accent)]"
             checked={termsAccepted}
             onChange={(e) => setTermsAccepted(e.target.checked)}
           />
           <span className="text-sm text-foreground/75">
             I agree to the{" "}
-            <a href="/terms-of-use" target="_blank" rel="noopener noreferrer" className="text-brand-600 underline">
+            <a href="/terms-of-use" target="_blank" rel="noopener noreferrer" className="text-[var(--accent)] underline">
               Terms &amp; Conditions
             </a>{" "}
             and{" "}
-            <a href="/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-brand-600 underline">
+            <a href="/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-[var(--accent)] underline">
               Privacy Policy
             </a>
             . <span className="text-red-500">*</span>
@@ -283,14 +285,14 @@ function PaymentInner({
       <div className="flex items-center justify-between text-sm text-foreground/75">
         <span>Seats held for <Countdown expiresAt={expiresAt} /></span>
         {discountCents > 0 && (
-          <span className="font-medium text-teal-700">Saving {formatNZD(discountCents)}</span>
+          <span className="font-medium text-[var(--accent)]">Saving {formatNZD(discountCents)}</span>
         )}
       </div>
 
       <button
         type="submit"
         disabled={!stripe || submitting || !termsAccepted}
-        className="w-full rounded-full bg-brand-600 px-6 py-3 font-semibold text-white transition hover:bg-brand-700 disabled:opacity-50"
+        className="anz-btn anz-btn-solid w-full justify-center disabled:opacity-50"
       >
         {submitting ? "Processing…" : discountCents > 0 ? `Pay ${formatNZD(finalCents)}` : "Pay now"}
       </button>
@@ -315,7 +317,7 @@ export function CheckoutForm({
 }) {
   if (!stripeReady || !clientSecret) {
     return (
-      <div className="rounded-2xl border border-sand-400/50 bg-sand-400/10 p-6">
+      <div className="border border-[var(--line)] bg-[var(--bg-soft)] p-6">
         <h2 className="font-semibold text-foreground">Online booking is temporarily unavailable</h2>
         <p className="mt-2 text-sm text-foreground/75">
           Please contact our team to arrange your tour. No payment has been taken.
@@ -327,7 +329,7 @@ export function CheckoutForm({
 
   const promise = getStripePromise();
   return (
-    <Elements stripe={promise} options={{ clientSecret, appearance: { theme: "stripe", variables: { colorPrimary: "#137264" } } }}>
+    <Elements stripe={promise} options={{ clientSecret, appearance: { theme: "stripe", variables: { colorPrimary: "#1c3e66" } } }}>
       <PaymentInner reservationId={reservationId} expiresAt={expiresAt} totalCents={totalCents} />
     </Elements>
   );

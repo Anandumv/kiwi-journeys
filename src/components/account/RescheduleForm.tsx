@@ -94,8 +94,8 @@ export function RescheduleForm({
 
   if (done) {
     return (
-      <div className="rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm text-teal-800">
-        Booking rescheduled! Your confirmation email is on its way.
+      <div className="border border-[var(--line)] bg-[var(--bg-soft)] px-4 py-3 text-sm text-[var(--fg)]">
+        Booking rescheduled. Your confirmation email is on its way.
       </div>
     );
   }
@@ -105,27 +105,27 @@ export function RescheduleForm({
       {!open ? (
         <button
           onClick={() => setOpen(true)}
-          className="text-sm text-brand-600 underline hover:text-foreground"
+          className="text-sm text-[var(--accent)] underline hover:text-foreground"
         >
           Change date
         </button>
       ) : (
-        <div className="rounded-xl border border-[#202b2626] bg-[#eeede6]/40 p-4 space-y-4">
+        <div className="border border-[var(--line)] bg-[var(--bg-soft)]/40 p-4 space-y-4">
           <p className="text-sm font-medium text-foreground">Choose a new departure date</p>
 
           <div className="flex items-center justify-between">
             <button
               onClick={prevMonth}
               disabled={!canGoPrev}
-              className="px-2 py-1 text-sm text-brand-600 disabled:opacity-30 hover:underline"
+              className="px-2 py-1 text-sm text-[var(--accent)] disabled:opacity-30 hover:underline"
             >
-              ← Prev
+              Prev
             </button>
             <span className="text-sm font-semibold text-foreground">
               {MONTHS[month - 1]} {year}
             </span>
-            <button onClick={nextMonth} className="px-2 py-1 text-sm text-brand-600 hover:underline">
-              Next →
+            <button onClick={nextMonth} className="px-2 py-1 text-sm text-[var(--accent)] hover:underline">
+              Next
             </button>
           </div>
 
@@ -157,10 +157,10 @@ export function RescheduleForm({
                   <button
                     key={s.sessionId}
                     onClick={() => setSelectedSessionId(s.sessionId)}
-                    className={`w-full flex items-center justify-between rounded-lg border px-4 py-2.5 text-sm transition ${
+                    className={`w-full flex items-center justify-between border px-4 py-2.5 text-sm transition ${
                       sel
-                        ? "border-brand-500 bg-[#eeede6] font-medium text-brand-700"
-                        : "border-[#202b2626] bg-white hover:border-[#202b2640]"
+                        ? "border-[var(--accent)] bg-[var(--bg-soft)] font-medium text-[var(--accent)]"
+                        : "border-[var(--line)] bg-[var(--card-bg)] hover:border-[var(--accent)]"
                     }`}
                   >
                     <span>
@@ -179,7 +179,7 @@ export function RescheduleForm({
             <button
               onClick={confirm}
               disabled={!selectedSessionId || submitting}
-              className="rounded-full bg-brand-600 px-5 py-2 text-sm font-semibold text-white transition hover:bg-brand-700 disabled:opacity-50"
+              className="anz-btn anz-btn-solid disabled:opacity-50"
             >
               {submitting ? "Rescheduling…" : "Confirm new date"}
             </button>

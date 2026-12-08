@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 
 export function NewsletterSignup() {
@@ -23,21 +24,28 @@ export function NewsletterSignup() {
   }
 
   return (
-    <section className="border-y border-ivory-200 bg-white/50">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">
-            A few notes from the South Island
+    <section className="mx-auto max-w-[1280px] px-6 py-16 lg:px-10 lg:py-20" aria-labelledby="newsletter-heading">
+      <div className="grid grid-cols-1 gap-8 rounded-3xl border border-[var(--line)] bg-[var(--bg-soft)] p-6 sm:p-10 lg:grid-cols-12 lg:items-center">
+        <div className="lg:col-span-6">
+          <span className="eyebrow">Stay informed</span>
+          <h2 id="newsletter-heading" className="h-l mt-1.5 text-[var(--fg)]">
+            Seasonal departures & route updates
           </h2>
-          <p className="mt-2 text-sm text-foreground/75">
-            Tour news and seasonal ideas. Unsubscribe any time.
+          <p className="mt-2 max-w-lg text-sm leading-relaxed text-[var(--fg-muted)]">
+            Receive new departure openings and seasonal travel notes straight to your inbox, or write directly to plan a bespoke route.
           </p>
+        </div>
+
+        <div className="lg:col-span-6">
           {state === "done" ? (
-            <div role="status" className="mt-6 rounded-md bg-brand-100 px-6 py-4 text-foreground font-medium">
-              You&apos;re subscribed. Look out for our next update.
+            <div
+              role="status"
+              className="rounded-2xl border border-[var(--line)] bg-[var(--bg-paper)] p-5 text-sm font-bold text-[var(--secondary)]"
+            >
+              Subscribed — we&apos;ll send seasonal updates and new departures as they open.
             </div>
           ) : (
-            <form onSubmit={submit} className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
+            <form onSubmit={submit} className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <input
                 type="email"
                 aria-label="Email for travel tips"
@@ -46,20 +54,28 @@ export function NewsletterSignup() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="your@email.com"
-                className="w-full rounded-md border border-[#202b2640] bg-white px-5 py-3 text-sm outline-none focus:border-brand-400 sm:w-72"
+                className="min-h-12 flex-1 rounded-full border border-[var(--line)] bg-[var(--bg-paper)] px-5 py-3 text-base text-[var(--fg)] placeholder:text-[var(--fg-dim)] focus:border-[var(--secondary)] focus:outline-none sm:text-sm"
               />
               <button
                 type="submit"
                 disabled={state === "loading"}
-                className="rounded-md bg-brand-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-700 disabled:opacity-60"
+                className="anz-btn anz-btn-solid min-h-12 shrink-0 px-7 disabled:opacity-60"
               >
-                {state === "loading" ? "Subscribing…" : "Get travel tips"}
+                {state === "loading" ? "Sending…" : "Subscribe"}
               </button>
             </form>
           )}
           {state === "error" && (
-            <p role="alert" className="mt-3 text-xs text-red-700">We couldn’t subscribe you. Please try again.</p>
+            <p role="alert" className="mt-2 text-xs font-medium text-red-600">
+              We couldn&apos;t subscribe you. Please try again.
+            </p>
           )}
+          <div className="mt-3 text-xs text-[var(--fg-muted)]">
+            Prefer a direct conversation?{" "}
+            <Link href="/contact" className="font-bold text-[var(--secondary)] underline underline-offset-4 hover:text-[var(--accent)]">
+              Message our New Zealand team
+            </Link>
+          </div>
         </div>
       </div>
     </section>

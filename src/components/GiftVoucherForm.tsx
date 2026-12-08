@@ -45,17 +45,17 @@ function GiftVoucherPayment({
 
   return (
     <form onSubmit={onSubmit} className="space-y-5">
-      <div className="rounded-xl border border-[#202b2626] bg-[#eeede6]/50 p-4 text-sm text-foreground/75">
+      <div className="border border-[var(--line)] bg-[var(--bg-soft)]/50 p-4 text-sm text-foreground/75">
         Paying <strong className="text-foreground">{formatNZD(amountCents)} NZD</strong> — gift voucher for {purchaserName}.
       </div>
-      <div className="rounded-xl border border-[#202b2626] p-4">
+      <div className="border border-[var(--line)] p-4">
         <PaymentElement />
       </div>
       {error && <p className="text-sm text-red-600">{error}</p>}
       <button
         type="submit"
         disabled={!stripe || submitting}
-        className="w-full rounded-full bg-brand-600 px-6 py-3 font-semibold text-white transition hover:bg-brand-700 disabled:opacity-50"
+        className="anz-btn anz-btn-solid w-full justify-center disabled:opacity-50"
       >
         {submitting ? "Processing…" : `Pay ${formatNZD(amountCents)}`}
       </button>
@@ -80,7 +80,7 @@ export function GiftVoucherForm() {
 
   const amountCents = selectedPreset ?? (Math.round(Number(form.customAmount) * 100) || 0);
   const field =
-    "w-full rounded-lg border border-[#202b2640] px-3 py-2.5 text-sm focus:border-foreground focus:outline-none";
+    "w-full rounded-xl border border-[var(--line)] bg-[var(--bg)] px-4 py-2.5 text-base sm:text-sm text-[var(--fg)] focus:border-[var(--secondary)] focus:outline-none";
 
   async function proceedToPayment(e: React.FormEvent) {
     e.preventDefault();
@@ -129,7 +129,7 @@ export function GiftVoucherForm() {
     return (
       <Elements
         stripe={getStripePromise()}
-        options={{ clientSecret, appearance: { theme: "stripe", variables: { colorPrimary: "#137264" } } }}
+        options={{ clientSecret, appearance: { theme: "stripe", variables: { colorPrimary: "#1c3e66" } } }}
       >
         <GiftVoucherPayment amountCents={amountCents} purchaserName={form.purchaserName} />
       </Elements>
@@ -148,10 +148,10 @@ export function GiftVoucherForm() {
               key={a}
               type="button"
               onClick={() => { setSelectedPreset(a); setForm({ ...form, customAmount: "" }); }}
-              className={`rounded-xl border py-3 text-sm font-semibold transition ${
+              className={`rounded-xl border py-3 text-sm font-bold transition ${
                 selectedPreset === a
-                  ? "border-brand-500 bg-[#eeede6] text-brand-700"
-                  : "border-[#202b2626] hover:border-[#202b2640]"
+                  ? "border-[var(--secondary)] bg-[var(--bg-soft)] text-[var(--secondary)] shadow-xs"
+                  : "border-[var(--line)] bg-[var(--bg-paper)] hover:border-[var(--secondary)]"
               }`}
             >
               {formatNZD(a)}
@@ -167,7 +167,8 @@ export function GiftVoucherForm() {
               min="50"
               max="2000"
               step="1"
-              className="w-28 rounded-lg border border-[#202b2640] pl-14 pr-3 py-2 text-sm focus:border-foreground focus:outline-none"
+              aria-label="Custom voucher amount in NZD"
+              className="w-32 rounded-xl border border-[var(--line)] bg-[var(--bg)] pl-14 pr-3 py-2 text-base sm:text-sm text-[var(--fg)] focus:border-[var(--secondary)] focus:outline-none"
               placeholder="e.g. 75"
               value={form.customAmount}
               onChange={(e) => { setForm({ ...form, customAmount: e.target.value }); setSelectedPreset(null); }}
@@ -177,13 +178,15 @@ export function GiftVoucherForm() {
       </div>
 
       <div>
-        <p className="text-xs font-semibold uppercase tracking-wider text-foreground/75 mb-3">
+        <p className="mb-3 text-sm font-medium text-foreground">
           Your details
         </p>
         <div className="grid gap-3 sm:grid-cols-2">
           <input
             className={field}
             required
+            aria-label="Your full name"
+            autoComplete="name"
             placeholder="Your full name"
             value={form.purchaserName}
             onChange={(e) => setForm({ ...form, purchaserName: e.target.value })}
@@ -192,6 +195,8 @@ export function GiftVoucherForm() {
             className={field}
             type="email"
             required
+            aria-label="Your email"
+            autoComplete="email"
             placeholder="Your email"
             value={form.purchaserEmail}
             onChange={(e) => setForm({ ...form, purchaserEmail: e.target.value })}
@@ -200,12 +205,13 @@ export function GiftVoucherForm() {
       </div>
 
       <div>
-        <p className="text-xs font-semibold uppercase tracking-wider text-foreground/75 mb-3">
+        <p className="mb-3 text-sm font-medium text-foreground">
           Recipient (optional)
         </p>
         <div className="grid gap-3 sm:grid-cols-2">
           <input
             className={field}
+            aria-label="Recipient name"
             placeholder="Recipient's name"
             value={form.recipientName}
             onChange={(e) => setForm({ ...form, recipientName: e.target.value })}
@@ -213,6 +219,7 @@ export function GiftVoucherForm() {
           <input
             className={field}
             type="email"
+            aria-label="Recipient email"
             placeholder="Recipient's email (to send them the code)"
             value={form.recipientEmail}
             onChange={(e) => setForm({ ...form, recipientEmail: e.target.value })}
@@ -221,6 +228,7 @@ export function GiftVoucherForm() {
         <textarea
           className={`${field} mt-3`}
           rows={2}
+          aria-label="Personal message"
           placeholder="Personal message (optional)"
           value={form.message}
           onChange={(e) => setForm({ ...form, message: e.target.value })}
@@ -232,7 +240,7 @@ export function GiftVoucherForm() {
       <button
         type="submit"
         disabled={submitting || amountCents < 5000}
-        className="w-full rounded-full bg-brand-600 px-6 py-3 font-semibold text-white transition hover:bg-brand-700 disabled:opacity-50"
+        className="anz-btn anz-btn-solid w-full justify-center disabled:opacity-50"
       >
         {submitting
           ? "Setting up…"

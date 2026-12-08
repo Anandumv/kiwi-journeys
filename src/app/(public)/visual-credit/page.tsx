@@ -1,16 +1,37 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { PageHero } from "@/components/PageHero";
 
-export const metadata: Metadata = { title: "Visual Credit" };
+export const metadata: Metadata = {
+  title: "Visual Credit",
+  description: "Photography and media credits for Kiwi Globe Tours across Aotearoa New Zealand.",
+};
 
 export default function VisualCreditPage() {
   return (
-    <article className="mx-auto max-w-3xl px-4 py-16 sm:px-6 space-y-4 text-foreground/80 leading-relaxed">
-      <h1 className="text-3xl font-bold text-foreground">Visual Credit</h1>
-      <p>
-        Photography on this site showcases the landscapes and experiences of New Zealand&apos;s South
-        Island. Replace these placeholder images with your own licensed photography before launch and
-        credit photographers/partners here as required.
-      </p>
-    </article>
+    <>
+      <PageHero
+        plain
+        title="Visual Credit"
+        subtitle="Photography & destination imagery across Kiwi Globe Tours."
+      />
+      <article className="mx-auto max-w-4xl px-5 py-14 sm:px-8">
+        <div className="space-y-4 leading-relaxed text-[var(--fg-muted)]">
+          <p>
+            Photography across this site features landscapes, routes, marine wildlife encounters, and regional experiences
+            from across Aotearoa New Zealand — including Fiordland, Canterbury, Mackenzie Country, Queenstown, Waitomo, and
+            Rotorua.
+          </p>
+          <p>
+            All tour photography and editorial artwork remain the property of Kiwi Globe Tours and our regional operator
+            partners. For licensing or media enquiries, please{" "}
+            <Link href="/contact" className="font-semibold text-[var(--accent)] underline underline-offset-4">
+              contact our team
+            </Link>
+            .
+          </p>
+        </div>
+      </article>
+    </>
   );
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHero } from "@/components/PageHero";
 import { getSiteSettings } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -11,11 +12,14 @@ export default async function PrivacyPage() {
   const updated = "27 June 2026";
 
   return (
-    <article className="mx-auto max-w-3xl px-4 py-20 sm:px-6">
-      <h1 className="font-serif text-4xl font-semibold text-foreground">Privacy Policy</h1>
-      <p className="mt-2 text-sm text-foreground/75">Last updated: {updated}</p>
-
-      <div className="mt-8 space-y-8 text-foreground/80 leading-relaxed">
+    <>
+      <PageHero
+        plain
+        title="Privacy Policy"
+        subtitle={`Last updated ${updated} · New Zealand Privacy Act 2020.`}
+      />
+      <article className="mx-auto max-w-4xl px-5 py-14 sm:px-8">
+        <div className="space-y-8 text-foreground/80 leading-relaxed">
         <section>
           <p>
             {site.name} (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;) is committed to protecting your privacy in
@@ -60,7 +64,7 @@ export default async function PrivacyPage() {
             We will only send you marketing emails (tour news, offers, travel inspiration) if you have explicitly opted in
             at the time of booking or newsletter signup. Each marketing email includes an unsubscribe link. You can also
             withdraw consent at any time by emailing us at{" "}
-            <a href={`mailto:${site.email}`} className="text-brand-600 underline">{site.email}</a>.
+            <a href={`mailto:${site.email}`} className="text-[var(--accent)] underline">{site.email}</a>.
           </p>
           <p className="mt-3">
             We comply with the New Zealand Unsolicited Electronic Messages Act 2007. We will never send commercial
@@ -109,7 +113,7 @@ export default async function PrivacyPage() {
           </ul>
           <p className="mt-3">
             To exercise these rights, email us at{" "}
-            <a href={`mailto:${site.email}`} className="text-brand-600 underline">{site.email}</a>. We will respond
+            <a href={`mailto:${site.email}`} className="text-[var(--accent)] underline">{site.email}</a>. We will respond
             within 20 working days as required by the Act.
           </p>
         </section>
@@ -144,14 +148,14 @@ export default async function PrivacyPage() {
           <h2 className="text-xl font-semibold text-foreground">10. Contact us</h2>
           <p className="mt-3">
             For any privacy enquiries, please contact us at{" "}
-            <a href={`mailto:${site.email}`} className="text-brand-600 underline">{site.email}</a>
+            <a href={`mailto:${site.email}`} className="text-[var(--accent)] underline">{site.email}</a>
             {site.phone && (
-              <> or by phone at <a href={site.phoneHref || `tel:${site.phone}`} className="text-brand-600 underline">{site.phone}</a></>
+              <> or by phone at <a href={site.phoneHref || `tel:${site.phone}`} className="text-[var(--accent)] underline">{site.phone}</a></>
             )}.
           </p>
           <p className="mt-3">
             If you are not satisfied with our response, you may contact the Office of the Privacy Commissioner at{" "}
-            <a href="https://www.privacy.org.nz" target="_blank" rel="noopener noreferrer" className="text-brand-600 underline">
+            <a href="https://www.privacy.org.nz" target="_blank" rel="noopener noreferrer" className="text-[var(--accent)] underline">
               www.privacy.org.nz
             </a>
             .
@@ -159,5 +163,6 @@ export default async function PrivacyPage() {
         </section>
       </div>
     </article>
+    </>
   );
 }

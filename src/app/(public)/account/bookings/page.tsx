@@ -10,9 +10,9 @@ export const metadata: Metadata = { title: "My Bookings" };
 export const dynamic = "force-dynamic";
 
 const STATUS: Record<string, { label: string; className: string }> = {
-  CONFIRMED: { label: "Confirmed", className: "bg-teal-100 text-teal-800" },
-  CANCELLED: { label: "Cancelled", className: "bg-ivory text-foreground/75" },
-  REFUNDED: { label: "Refunded", className: "bg-amber-100 text-amber-800" },
+  CONFIRMED: { label: "Confirmed", className: "border border-[var(--line)] bg-[var(--bg-soft)] text-[var(--fg)]" },
+  CANCELLED: { label: "Cancelled", className: "border border-[var(--line)] bg-[var(--bg)] text-[var(--fg-muted)]" },
+  REFUNDED: { label: "Refunded", className: "border border-amber-300 bg-amber-50 text-amber-800" },
 };
 
 export default async function MyBookingsPage() {
@@ -33,11 +33,11 @@ export default async function MyBookingsPage() {
     <div className="mx-auto max-w-2xl px-4 py-12 sm:px-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="font-serif text-3xl font-semibold text-foreground">My bookings</h1>
+          <h1 className="font-display text-4xl font-normal text-[var(--fg)]">My bookings</h1>
           {session.name && <p className="mt-1 text-sm text-foreground/75">Signed in as {session.name}</p>}
         </div>
         <div className="flex items-center gap-3">
-          <Link href="/account/profile" className="text-sm font-medium text-brand-600 hover:underline">
+          <Link href="/account/profile" className="text-sm font-medium text-[var(--accent)] hover:underline">
             Profile
           </Link>
           <form action="/api/account/logout" method="POST">
@@ -49,10 +49,10 @@ export default async function MyBookingsPage() {
       </div>
 
       {bookings.length === 0 && (
-        <div className="mt-12 rounded-2xl border border-dashed border-[#202b2640] py-16 text-center">
+        <div className="mt-12 border border-dashed border-[var(--line)] py-16 text-center">
           <p className="text-foreground/75">No bookings found for {session.email}.</p>
-          <Link href="/tours" className="mt-4 inline-block text-sm font-semibold text-brand-600 hover:underline">
-            Browse tours →
+          <Link href="/tours" className="mt-4 inline-block text-sm font-semibold text-[var(--accent)] hover:underline">
+            Browse tours
           </Link>
         </div>
       )}
@@ -91,11 +91,11 @@ function BookingRow({ booking }: {
     session: { startsAtUtc: Date; tour: { title: string } };
   };
 }) {
-  const st = STATUS[booking.status] ?? { label: booking.status, className: "bg-ivory text-foreground/75" };
+  const st = STATUS[booking.status] ?? { label: booking.status, className: "border border-[var(--line)] bg-[var(--bg)] text-[var(--fg-muted)]" };
   return (
     <Link
       href={`/account/bookings/${booking.reference}`}
-      className="flex items-center justify-between rounded-2xl border border-[#202b2626] bg-white p-5 transition hover:border-[#202b2640] hover:shadow-md"
+      className="flex items-center justify-between border border-[var(--line)] bg-[var(--card-bg)] p-5 transition hover:border-[var(--accent)]"
     >
       <div>
         <p className="font-medium text-foreground">{booking.session.tour.title}</p>
@@ -105,8 +105,8 @@ function BookingRow({ booking }: {
         </p>
       </div>
       <div className="flex flex-col items-end gap-2">
-        <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${st.className}`}>{st.label}</span>
-        <span className="text-sm font-medium text-brand-700">{formatNZD(booking.totalCents)}</span>
+        <span className={`px-2.5 py-1 text-xs font-semibold ${st.className}`}>{st.label}</span>
+        <span className="text-sm font-medium text-[var(--fg)]">{formatNZD(booking.totalCents)}</span>
       </div>
     </Link>
   );

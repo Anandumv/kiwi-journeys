@@ -25,55 +25,59 @@ export default async function ConfirmationPage({ params }: { params: Promise<{ r
   if (!booking) notFound();
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-14 sm:px-6">
-      <div className="rounded-2xl border border-[#202b2626] bg-white p-8">
-        <div className="flex items-center gap-3">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-100 text-2xl text-brand-700">✓</div>
+    <div className="mx-auto max-w-2xl px-6 py-14 lg:py-16">
+      <div className="rounded-2xl border border-[var(--line)] bg-[var(--bg-paper)] p-6 shadow-md sm:p-8">
+        <div className="flex items-center gap-4">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[var(--bg-soft)] text-xl font-bold text-[var(--secondary)]">✓</div>
           <div>
-            <h1 className="text-2xl font-bold text-foreground">{booking.status === "CONFIRMED" ? "Booking confirmed!" : booking.status === "REFUNDED" ? "Booking refunded" : "Booking cancelled"}</h1>
-            <p className="text-sm text-foreground/75">Reference <span className="font-semibold text-brand-700">{booking.reference}</span></p>
+            <h1 className="font-display text-2xl font-black text-[var(--fg)] sm:text-3xl">
+              {booking.status === "CONFIRMED" ? "Booking confirmed" : booking.status === "REFUNDED" ? "Booking refunded" : "Booking cancelled"}
+            </h1>
+            <p className="text-sm text-[var(--fg-muted)]">
+              Reference <span className="font-mono font-bold text-[var(--secondary)]">{booking.reference}</span>
+            </p>
           </div>
         </div>
 
-        <div className="mt-8 space-y-1">
-          <h2 className="text-lg font-semibold text-foreground">{booking.session.tour.title}</h2>
-          <p className="text-sm text-foreground/75">{dateLabel(booking.session.startsAtUtc)}</p>
-          <p className="text-sm text-foreground/75">Departs {timeLabel(booking.session.startsAtUtc)} (NZ time)</p>
+        <div className="mt-8 space-y-1 rounded-xl border border-[var(--line)] bg-[var(--bg-soft)] p-5">
+          <h2 className="font-display text-lg font-bold text-[var(--fg)]">{booking.session.tour.title}</h2>
+          <p className="font-mono text-xs text-[var(--fg-muted)]">{dateLabel(booking.session.startsAtUtc)}</p>
+          <p className="font-mono text-xs text-[var(--fg-muted)]">Departs {timeLabel(booking.session.startsAtUtc)} (NZ time)</p>
         </div>
 
-        <div className="mt-6 space-y-2 border-t border-[#202b2626] pt-4">
+        <div className="mt-6 space-y-2 border-t border-[var(--line)] pt-5">
           {booking.items.map((it) => (
             <div key={it.id} className="flex justify-between text-sm">
-              <span className="text-foreground/80">{it.qty} × {it.label}</span>
-              <span className="font-medium">{formatNZD(it.unitPriceCents * it.qty)}</span>
+              <span className="text-[var(--fg-muted)]">{it.qty} × {it.label}</span>
+              <span className="font-mono font-bold tabular-nums text-[var(--fg)]">{formatNZD(it.unitPriceCents * it.qty)}</span>
             </div>
           ))}
-          <div className="flex justify-between border-t border-[#202b2626] pt-3 text-lg font-bold text-brand-700">
-            <span>Total paid</span><span>{formatNZD(booking.totalCents)}</span>
+          <div className="flex justify-between border-t border-[var(--line)] pt-3 text-lg font-black text-[var(--fg)]">
+            <span>Total paid</span><span className="font-mono tabular-nums">{formatNZD(booking.totalCents)}</span>
           </div>
         </div>
 
         {booking.status === "REFUNDED" && (
-          <p className="mt-4 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-700">This booking has been refunded.</p>
+          <p className="mt-4 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">This booking has been refunded.</p>
         )}
 
-        <div className="mt-6 rounded-xl bg-[#eeede6] p-4 text-sm text-foreground/75">
+        <div className="mt-6 rounded-xl bg-[var(--bg-soft)] p-4 text-sm text-[var(--fg-muted)]">
           Keep your booking reference for your records. Questions? Call us at{" "}
-          <a href={site.phoneHref} className="font-semibold text-brand-600">{site.phone}</a>.
+          <a href={site.phoneHref} className="font-mono font-bold text-[var(--secondary)] hover:underline">{site.phone}</a>.
         </div>
 
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link href="/tours" className="inline-block rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold text-white hover:bg-brand-700">
+          <Link href="/tours" className="anz-btn anz-btn-solid">
             Browse more tours
           </Link>
-          <Link href="/account/login" className="inline-block rounded-full border border-[#202b2640] px-6 py-3 text-sm font-semibold text-brand-700 hover:bg-[#eeede6]">
+          <Link href="/account/login" className="anz-btn anz-btn-ghost">
             View my bookings
           </Link>
         </div>
-        <div className="mt-4 rounded-xl border border-[#202b2626] bg-[#eeede6] p-4 text-sm">
-          <p className="font-semibold text-foreground">Personalise your experience</p>
-          <p className="mt-1 text-foreground/75">Save your travel preferences and manage all your bookings in one place.</p>
-          <Link href="/account/login" className="mt-2 inline-block font-semibold text-brand-600 hover:underline">Set up your account →</Link>
+        <div className="mt-6 rounded-2xl border border-[var(--line)] bg-[var(--bg-soft)]/70 p-5 text-sm">
+          <p className="font-bold text-[var(--fg)]">Personalise your experience</p>
+          <p className="mt-1 text-[var(--fg-muted)]">Save your travel preferences and manage all your bookings in one place.</p>
+          <Link href="/account/login" className="mt-2 inline-block font-bold text-[var(--secondary)] hover:underline">Set up your account →</Link>
         </div>
       </div>
     </div>

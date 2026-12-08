@@ -1,126 +1,295 @@
 @import "tailwindcss";
 
+:root {
+  --site-width: 1280px;
+  --scroll-prog-size: 2px;
+  --scroll-prog-z: 100;
+
+  --site-font-body: var(--font-lato), system-ui, -apple-system, sans-serif;
+  --site-font-display: var(--font-lato), system-ui, -apple-system, sans-serif;
+  --site-font-script: var(--site-font-display);
+  --font-display: var(--site-font-display);
+  --font-serif: var(--site-font-body);
+  --font-sans: var(--site-font-body);
+
+  --site-transition-theme: 0.25s ease;
+
+  /* Alpine Horizon — Stitch Light Palette */
+  --bg: #F6FAFB;
+  --bg-soft: #F0F4F5;
+  --bg-muted: #EAEFF0;
+  --bg-paper: #FFFFFF;
+  --fg: #181C1D;
+  --fg-muted: #42474D;
+  --fg-dim: #72777E;
+  --line: #C2C7CE;
+  --card-bg: #FFFFFF;
+  --panel-bg: rgba(246, 250, 251, 0.96);
+  --section-copy: #42474D;
+
+  --navy: #001F34;
+  --navy-soft: #073552;
+  --accent: #001F34;
+  --accent-2: #073552;
+  --accent-3: #00A6CC;
+  --accent-fg: #FFFFFF;
+  --secondary: #006780;
+  --secondary-container: #5ED7FF;
+  --tertiary: #002127;
+  --forest: #001F34;
+  --forest-2: #073552;
+  --native-green: #426E77;
+  --gold: #D9AA64;
+
+  --btn-outline-bg: #FFFFFF;
+  --btn-outline-border: #C2C7CE;
+  --btn-outline-fg: #181C1D;
+  --btn-outline-hover-bg: #F0F4F5;
+  --btn-outline-hover-fg: #001F34;
+
+  --btn-solid-bg: #001F34;
+  --btn-solid-fg: #FFFFFF;
+  --btn-ghost-bg: transparent;
+  --btn-ghost-border: #C2C7CE;
+  --btn-ghost-fg: #181C1D;
+  --btn-ghost-hover-bg: #F0F4F5;
+  --btn-ghost-hover-fg: #001F34;
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 31, 52, 0.05);
+  --shadow-md: 0 4px 12px -2px rgba(0, 31, 52, 0.08), 0 2px 4px -1px rgba(0, 31, 52, 0.04);
+  --shadow-lg: 0 14px 32px -6px rgba(0, 31, 52, 0.12);
+  --radius-card: 16px;
+  --radius-control: 9999px;
+
+  --scroll-progress-bg: #006780;
+  --scroll-progress-glow: transparent;
+  --footer-bg: #001F34;
+  --footer-title-color: #FFFFFF;
+  --footer-text-color: #A5CAEE;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --text-shadow-photo: 0 2px 14px rgba(0, 15, 28, 0.55);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0F1415;
+  --bg-soft: #181C1D;
+  --bg-muted: #1C2021;
+  --bg-paper: #181C1D;
+  --fg: #DFE3E4;
+  --fg-muted: #C2C7CE;
+  --fg-dim: #8C9198;
+  --line: #42474D;
+  --card-bg: #181C1D;
+  --panel-bg: rgba(15, 20, 21, 0.96);
+  --section-copy: #C2C7CE;
+
+  --accent: #A5CAEE;
+  --accent-2: #5AD5FC;
+  --accent-3: #00A6CC;
+  --accent-fg: #043350;
+  --secondary: #5AD5FC;
+  --secondary-container: #004E61;
+  --tertiary: #426E77;
+  --forest: #043350;
+  --forest-2: #004E61;
+
+  --btn-outline-bg: transparent;
+  --btn-outline-border: #42474D;
+  --btn-outline-fg: #DFE3E4;
+  --btn-outline-hover-bg: #262B2C;
+  --btn-outline-hover-fg: #A5CAEE;
+
+  --btn-solid-bg: #A5CAEE;
+  --btn-solid-fg: #043350;
+  --btn-ghost-bg: transparent;
+  --btn-ghost-border: #42474D;
+  --btn-ghost-fg: #DFE3E4;
+  --btn-ghost-hover-bg: #262B2C;
+  --btn-ghost-hover-fg: #A5CAEE;
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 6px 18px -4px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 18px 36px -8px rgba(0, 0, 0, 0.6);
+
+  --scroll-progress-bg: #5AD5FC;
+  --scroll-progress-glow: transparent;
+}
+
+.admin-shell {
+  color-scheme: light;
+  --bg: #F6FAFB;
+  --bg-soft: #F0F4F5;
+  --bg-paper: #FFFFFF;
+  --fg: #181C1D;
+  --fg-muted: #42474D;
+  --fg-dim: #72777E;
+  --line: #C2C7CE;
+  --card-bg: #FFFFFF;
+  --panel-bg: #FFFFFF;
+  --accent: #001F34;
+  --accent-2: #073552;
+  --accent-fg: #FFFFFF;
+  --forest: #001F34;
+  --forest-2: #073552;
+  background: var(--bg);
+  color: var(--fg);
+}
+
 @theme {
-  --color-background: #ffffff;
-  --color-foreground: #15281c; /* deep forest ink */
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --color-ivory: var(--bg-soft);
+  --color-ivory-200: var(--bg-paper);
 
-  /* Soft ivory paper base (Fern & Gold) */
-  --color-ivory: #f4f2e9;
-  --color-ivory-200: #e5dfcb;
+  --color-brand-50: #F0F7FA;
+  --color-brand-100: #D9EDF4;
+  --color-brand-200: #A5CAEE;
+  --color-brand-300: #5AD5FC;
+  --color-brand-400: #00A6CC;
+  --color-brand-500: #006780;
+  --color-brand-600: #073552;
+  --color-brand-700: #006780;
+  --color-brand-800: #001F34;
+  --color-brand-900: #001F34;
+  --color-brand-950: #041522;
 
-  /* Brand — forest / fern emerald (Fern & Gold; re-skins site) */
-  --color-brand-50: #eaf3ec;
-  --color-brand-100: #d0e6d5;
-  --color-brand-200: #a6cdb0;
-  --color-brand-300: #6fb083;
-  --color-brand-400: #3f9760;
-  --color-brand-500: #2c8551;
-  /* 600/700 match the homepage ink green so every primary button reads as one system. */
-  --color-brand-600: #203c33;
-  --color-brand-700: #315445;
-  --color-brand-800: #19482d;
-  --color-brand-900: #123823;
-  --color-brand-950: #0b2417;
+  --color-sand-400: #C2C7CE;
+  --color-sand-500: #8C9198;
+  --color-sand-600: #72777E;
+  --color-sand-700: #42474D;
 
-  /* Warm gold accent */
-  --color-sand-400: #ecc06a;
-  --color-sand-500: #dca73f;
-  --color-sand-600: #c08a28;
-  --color-sand-700: #9c6c1d; /* deep gold — accent hover */
+  --color-gold-300: #E5C591;
+  --color-gold-400: #D9AA64;
+  --color-gold-500: #B9873E;
+  --color-gold-600: #8C6327;
 
-  /* Honey gold — highlights, ratings, badges */
-  --color-gold-300: #e0c373;
-  --color-gold-400: #cfa94f;
-  --color-gold-500: #c9a14a;
-  --color-gold-600: #a9842f;
+  --font-sans: var(--font-lato), system-ui, sans-serif;
+  --font-serif: var(--font-lato), system-ui, sans-serif;
+  --font-display: var(--font-lato), system-ui, sans-serif;
+  --font-mono: var(--font-source-code-pro), ui-monospace, monospace;
 
-  /* Eucalyptus — cool natural accent for links / info */
-  --color-teal-400: #7fa093;
-  --color-teal-500: #5f8076;
-  --color-teal-600: #4c685f;
-
-  /* Pine — deep green for footers / contrast bands */
-  --color-pine-700: #26352a;
-  --color-pine-900: #18221a;
-
-  /* Stone / taupe — warm neutral surfaces & borders */
-  --color-stone-300: #cabfa8;
-  --color-stone-400: #b9ac95;
-  --color-stone-500: #9c8f78;
-
-  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
-  /* One editorial voice: condensed display for page titles, Geist for everything else.
-     `font-serif` is kept as a class name across the codebase but now means "section heading". */
-  --font-serif: var(--font-geist-sans), system-ui, sans-serif;
-  --font-display: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
-
-  /* Controls and panels are near-square, matching the ruled field-guide layouts. */
-  --radius-md: 2px;
-  --radius-lg: 2px;
-  --radius-xl: 3px;
-  --radius-2xl: 4px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
 }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 6rem;
-}
-
-:focus-visible {
-  outline: 3px solid var(--color-brand-500);
-  outline-offset: 4px;
-}
-
-h1, h2, h3 { text-wrap: balance; }
-
-@keyframes reveal {
-  from { transform: translateY(var(--reveal-y, 24px)); }
-  to { transform: translateY(0); }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .reveal { animation: reveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+  background: var(--bg);
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 body {
-  background: var(--color-ivory);
-  color: var(--color-foreground);
-  font-family: var(--font-sans);
+  width: 100%;
+  max-width: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--site-font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  transition: background var(--site-transition-theme), color var(--site-transition-theme);
 }
 
-.font-serif {
-  font-family: var(--font-serif);
-  letter-spacing: -0.022em;
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 2px;
 }
 
-/* Links and buttons are square-cornered; round shapes stay for dots and step markers only. */
-a.rounded-full, button.rounded-full, input.rounded-full { border-radius: 2px; }
-
-.text-balance {
+h1, h2, h3 {
   text-wrap: balance;
 }
 
-/* Eyebrow label */
+.font-serif,
+.font-display {
+  font-family: var(--site-font-display);
+  letter-spacing: -0.015em;
+}
+
+.script {
+  font-family: var(--site-font-display);
+  color: var(--secondary);
+}
+
 .eyebrow {
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+  color: var(--secondary);
 }
 
-/* Subtle paper grain overlay — apply to a fixed full-screen layer or section */
-.paper-grain::before {
-  content: "";
-  position: absolute;
-  inset: 0;
+.h-xxl { font-family: var(--site-font-display); font-weight: 900; letter-spacing: -0.02em; line-height: 1.08; font-size: clamp(38px, 5vw, 56px); }
+.h-xl  { font-family: var(--site-font-display); font-weight: 900; letter-spacing: -0.018em; line-height: 1.12; font-size: clamp(32px, 4vw, 48px); }
+.h-l   { font-family: var(--site-font-display); font-weight: 900; letter-spacing: -0.015em; line-height: 1.18; font-size: clamp(26px, 3vw, 36px); }
+.h-m   { font-family: var(--site-font-display); font-weight: 900; letter-spacing: -0.01em; line-height: 1.24; font-size: clamp(22px, 2.2vw, 26px); }
+
+/* Alpine Horizon rounded pill actions */
+.anz-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 24px;
+  border-radius: 9999px;
+  border: 1px solid var(--btn-outline-border);
+  background: var(--btn-outline-bg);
+  color: var(--btn-outline-fg);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+.anz-btn:hover {
+  background: var(--btn-outline-hover-bg);
+  color: var(--btn-outline-hover-fg);
+  border-color: var(--accent);
+}
+.anz-btn-solid {
+  border-color: transparent;
+  background: var(--btn-solid-bg);
+  color: var(--btn-solid-fg);
+  box-shadow: var(--shadow-sm);
+}
+.anz-btn-solid:hover {
+  border-color: transparent;
+  background: var(--accent-2);
+  color: var(--btn-solid-fg);
+  box-shadow: var(--shadow-md);
+}
+.anz-btn-ghost {
+  border-color: var(--btn-ghost-border);
+  background: var(--btn-ghost-bg);
+  color: var(--btn-ghost-fg);
+}
+.anz-btn-ghost:hover {
+  background: var(--btn-ghost-hover-bg);
+  color: var(--btn-ghost-hover-fg);
+  border-color: var(--accent);
+}
+
+#scroll-prog {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--scroll-prog-size);
+  background: var(--scroll-progress-bg);
+  z-index: var(--scroll-prog-z);
   pointer-events: none;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* Arch-topped image frame (organic motif) */
-.arch-top {
-  border-top-left-radius: 9999px;
-  border-top-right-radius: 9999px;
+  transform-origin: 0 50%;
+  transition: transform 0.12s linear;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -132,46 +301,8 @@ a.rounded-full, button.rounded-full, input.rounded-full { border-radius: 2px; }
   }
 }
 
-/* Slow hero zoom */
-@keyframes kenburns {
-  from { transform: scale(1.04); }
-  to { transform: scale(1.14); }
-}
-.animate-kenburns {
-  animation: kenburns 20s ease-out forwards;
-}
-
-/* Gentle float for decorative shapes */
-@keyframes floaty {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
-}
-.animate-floaty {
-  animation: floaty 9s ease-in-out infinite;
-}
-
-/* ---- Route transitions (React ViewTransition). Tour photos morph card → detail. ---- */
 ::view-transition-old(.page-fade) { animation: 180ms cubic-bezier(.4,0,1,1) both vt-out; }
 ::view-transition-new(.page-fade) { animation: 420ms cubic-bezier(.22,1,.36,1) 60ms both vt-in; }
 ::view-transition-group(.morph) { animation-duration: 520ms; animation-timing-function: cubic-bezier(.22,1,.36,1); }
 @keyframes vt-out { to { opacity: 0; } }
 @keyframes vt-in { from { opacity: 0; transform: translateY(12px); } }
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
-}
-
-/* ---- Scroll choreography: pure CSS, content stays visible where unsupported. ---- */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .sd-clip { animation: sd-clip linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
-    .sd-rise { animation: sd-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
-    .sd-rule { animation: sd-rule linear both; animation-timeline: view(); animation-range: entry 10% entry 80%; transform-origin: left; }
-  }
-}
-@keyframes sd-clip { from { clip-path: inset(10% 6% 10% 6%); } to { clip-path: inset(0); } }
-@keyframes sd-rise { from { transform: translateY(36px); } to { transform: none; } }
-@keyframes sd-rule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-
-/* Below-the-fold homepage sections skip rendering (and their lazy images) until near
-   the viewport, so nothing competes with the hero on first paint. */
-.defer-render { content-visibility: auto; contain-intrinsic-size: auto 1100px; }

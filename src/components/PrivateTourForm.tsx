@@ -3,26 +3,28 @@
 import { useState } from "react";
 
 const TOUR_OPTIONS = [
-  "Christchurch City Discovery",
-  "Akaroa Scenic Day Tour",
-  "Kaikōura Marine Wildlife",
-  "Hanmer Springs Thermal Pools",
-  "Waipara Valley Wine Tour",
-  "Mount Cook Day Tour",
-  "Custom / Bespoke Itinerary",
-  "Other / Not sure yet",
+  "North Island Tailor-Made Journey",
+  "South Island Alpine & Milford Journey",
+  "Combined Two-Island Itinerary",
+  "Milford Sound & Fiordland Day Tour",
+  "Hobbiton, Waitomo & Rotorua",
+  "Aoraki / Mount Cook & Lake Tekapo",
+  "Private Chauffeur / Driver-Guide",
+  "Self-Drive Holiday Planning",
 ];
 
-export function PrivateTourForm() {
+export function PrivateTourForm({ preselectedTour }: { preselectedTour?: string } = {}) {
   const [form, setForm] = useState({
     fullName: "",
     email: "",
     phone: "",
     groupSize: "",
     preferredDates: "",
-    message: "",
+    message: preselectedTour ? `Interested in: ${preselectedTour}\n` : "",
   });
-  const [selectedTours, setSelectedTours] = useState<string[]>([]);
+  const [selectedTours, setSelectedTours] = useState<string[]>(
+    preselectedTour ? ["North Island Tailor-Made Journey", "South Island Alpine & Milford Journey"].slice(0, 1) : [],
+  );
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -34,12 +36,12 @@ export function PrivateTourForm() {
   }
 
   const field =
-    "w-full rounded-lg border border-[#202b2640] px-3 py-2.5 text-sm focus:border-foreground focus:outline-none";
+    "w-full rounded-xl border border-[var(--line)] bg-[var(--bg)] px-4 py-2.5 text-base sm:text-sm text-[var(--fg)] placeholder:text-[var(--fg-dim)] focus:border-[var(--secondary)] focus:outline-none";
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (selectedTours.length === 0) {
-      setError("Please select at least one tour of interest.");
+      setError("Please select at least one option of interest.");
       return;
     }
     setSubmitting(true);
@@ -51,7 +53,7 @@ export function PrivateTourForm() {
         body: JSON.stringify({
           ...form,
           groupSize: Number(form.groupSize) || 1,
-          tours: selectedTours,
+          tours: preselectedTour ? [preselectedTour, ...selectedTours] : selectedTours,
         }),
       });
       const d = await res.json();
@@ -69,12 +71,12 @@ export function PrivateTourForm() {
 
   if (done) {
     return (
-      <div className="rounded-2xl border border-teal-200 bg-teal-50 p-8 text-center">
-        <p className="text-3xl mb-3">✓</p>
-        <h3 className="font-serif text-xl font-semibold text-foreground">Enquiry received!</h3>
-        <p className="mt-2 text-sm text-foreground/75">
-          Thank you, {form.fullName}. We'll be in touch within one business day with a
-          personalised quote.
+      <div className="rounded-2xl border border-[var(--secondary)] bg-[var(--bg-soft)] p-8 text-center">
+        <p className="mb-3 text-3xl text-[var(--accent)]">✓</p>
+        <h3 className="font-display text-2xl text-[var(--fg)]">Enquiry received</h3>
+        <p className="mt-2 text-sm text-[var(--fg-muted)]">
+          Thank you, {form.fullName}. Our New Zealand team will be in touch within one business day with a
+          personalised itinerary and quote.
         </p>
       </div>
     );
@@ -84,44 +86,47 @@ export function PrivateTourForm() {
     <form onSubmit={submit} className="space-y-5">
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-foreground/75 mb-1">
-            Full name <span className="text-red-500">*</span>
+          <label className="mb-1.5 block text-sm font-medium text-[var(--fg)]">
+            Full name <span className="text-red-400">*</span>
           </label>
           <input
             className={field}
             required
-            aria-label="Full name" value={form.fullName}
+            aria-label="Full name"
+            value={form.fullName}
             onChange={(e) => setForm({ ...form, fullName: e.target.value })}
             placeholder="Your full name"
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-foreground/75 mb-1">
-            Email <span className="text-red-500">*</span>
+          <label className="mb-1.5 block text-sm font-medium text-[var(--fg)]">
+            Email <span className="text-red-400">*</span>
           </label>
           <input
             className={field}
             type="email"
             required
-            aria-label="Email" value={form.email}
+            aria-label="Email"
+            value={form.email}
             onChange={(e) => setForm({ ...form, email: e.target.value })}
             placeholder="you@example.com"
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-foreground/75 mb-1">
-            Phone
+          <label className="mb-1.5 block text-sm font-medium text-[var(--fg)]">
+            Phone / WhatsApp
           </label>
           <input
             className={field}
-            aria-label="Phone" value={form.phone}
+            aria-label="Phone"
+            value={form.phone}
             onChange={(e) => setForm({ ...form, phone: e.target.value })}
-            placeholder="+1 555 000 0000"
+            placeholder="+64 27 000 0000"
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-foreground/75 mb-1">
-            Group size <span className="text-red-500">*</span>
+          <label className="mb-1.5 block text-sm font-medium text-[var(--fg)]">
+            Group size <span className="text-red-400">*</span>
           </label>
           <input
             className={field}
@@ -129,26 +134,27 @@ export function PrivateTourForm() {
             min="1"
             max="500"
             required
-            aria-label="Group size" value={form.groupSize}
+            aria-label="Group size"
+            value={form.groupSize}
             onChange={(e) => setForm({ ...form, groupSize: e.target.value })}
-            placeholder="e.g. 8"
+            placeholder="e.g. 4"
           />
         </div>
       </div>
 
       <div>
-        <label className="block text-xs font-semibold uppercase tracking-wider text-foreground/75 mb-2">
-          Tours of interest <span className="text-red-500">*</span>
+        <label className="mb-2 block text-sm font-medium text-[var(--fg)]">
+          Journeys &amp; interests <span className="text-red-400">*</span>
         </label>
         <div className="grid gap-2 sm:grid-cols-2">
           {TOUR_OPTIONS.map((t) => (
             <label
               key={t}
-              className="flex cursor-pointer items-center gap-3 rounded-lg border border-[#202b2626] bg-[#eeede6]/50 px-4 py-2.5 text-sm transition hover:border-[#202b2640]"
+              className="flex cursor-pointer items-center gap-3 rounded-xl border border-[var(--line)] bg-[var(--bg-paper)] px-4 py-3 text-sm text-[var(--fg)] transition hover:border-[var(--secondary)]"
             >
               <input
                 type="checkbox"
-                className="h-4 w-4 rounded border-[#202b2640] text-brand-600 focus:ring-brand-500"
+                className="h-4 w-4 accent-[var(--accent)]"
                 checked={selectedTours.includes(t)}
                 onChange={() => toggleTour(t)}
               />
@@ -159,38 +165,40 @@ export function PrivateTourForm() {
       </div>
 
       <div>
-        <label className="block text-xs font-semibold uppercase tracking-wider text-foreground/75 mb-1">
+        <label className="mb-1.5 block text-sm font-medium text-[var(--fg)]">
           Preferred dates
         </label>
         <input
           className={field}
-          aria-label="Preferred dates" value={form.preferredDates}
+          aria-label="Preferred dates"
+          value={form.preferredDates}
           onChange={(e) => setForm({ ...form, preferredDates: e.target.value })}
-          placeholder="e.g. late October, first week of March — flexible on exact dates"
+          placeholder="e.g. 24 October or the following weekend"
         />
       </div>
 
       <div>
-        <label className="block text-xs font-semibold uppercase tracking-wider text-foreground/75 mb-1">
+        <label className="mb-1.5 block text-sm font-medium text-[var(--fg)]">
           Tell us more
         </label>
         <textarea
           className={field}
           rows={4}
-          aria-label="Tell us more" value={form.message}
+          aria-label="Tell us more"
+          value={form.message}
           onChange={(e) => setForm({ ...form, message: e.target.value })}
-          placeholder="Any special requirements, interests, or questions — the more you share, the better we can tailor your experience."
+          placeholder="Pickup location, places to visit and return time."
         />
       </div>
 
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && <p className="text-sm text-red-400">{error}</p>}
 
       <button
         type="submit"
         disabled={submitting}
-        className="w-full rounded-full bg-brand-600 px-6 py-3 font-semibold text-white transition hover:bg-brand-700 disabled:opacity-50"
+        className="anz-btn anz-btn-solid w-full justify-center disabled:opacity-50"
       >
-        {submitting ? "Sending enquiry…" : "Send private tour enquiry"}
+        {submitting ? "Sending enquiry…" : "Send tailored quote enquiry"}
       </button>
     </form>
   );

@@ -26,7 +26,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ reser
     return (
       <div className="mx-auto max-w-lg px-4 py-20 text-center">
         <p className="text-lg text-foreground">This booking is already confirmed.</p>
-        <Link href={`/booking/${reservation.booking.reference}`} className="mt-4 inline-block font-semibold text-brand-600 hover:underline">View confirmation →</Link>
+        <Link href={`/booking/${reservation.booking.reference}`} className="mt-4 inline-block font-semibold text-[var(--accent)] hover:underline">View confirmation</Link>
       </div>
     );
   }
@@ -38,7 +38,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ reser
       <div className="mx-auto max-w-lg px-4 py-20 text-center">
         <h1 className="text-2xl font-bold text-foreground">Your seat hold has expired</h1>
         <p className="mt-3 text-foreground/75">Reservations are held for a limited time. Please choose your date and seats again.</p>
-        <Link href={`/tours/${reservation.session.tour.slug}/book`} className="mt-6 inline-block rounded-full bg-brand-600 px-6 py-3 font-semibold text-white hover:bg-brand-700">
+        <Link href={`/tours/${reservation.session.tour.slug}/book`} className="anz-btn anz-btn-solid mt-6">
           Start a new booking
         </Link>
       </div>
@@ -60,36 +60,40 @@ export default async function CheckoutPage({ params }: { params: Promise<{ reser
   }
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-      <h1 className="text-3xl font-bold text-foreground">Checkout</h1>
-      <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_1fr]">
+    <div className="mx-auto max-w-[1280px] px-6 py-10 lg:px-10 lg:py-12">
+      <span className="eyebrow">Secure Checkout</span>
+      <h1 className="h-l mt-1 text-[var(--fg)]">Complete your booking</h1>
+      <div className="mt-8 grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
         {/* Summary */}
-        <div className="rounded-2xl border border-[#202b2626] bg-white p-6 lg:order-2 lg:h-fit">
-          <h2 className="text-lg font-semibold text-foreground">{reservation.session.tour.title}</h2>
-          <p className="mt-1 text-sm text-foreground/75">{dateLabel(reservation.session.startsAtUtc)}</p>
-          <p className="text-sm text-foreground/75">Departs {timeLabel(reservation.session.startsAtUtc)} (NZ time)</p>
-          <div className="mt-4 space-y-2 border-t border-[#202b2626] pt-4">
+        <div className="rounded-2xl border border-[var(--line)] bg-[var(--bg-paper)] p-6 shadow-md lg:sticky lg:top-28 lg:order-2">
+          <span className="eyebrow">Summary</span>
+          <h2 className="mt-1 font-display text-lg font-bold text-[var(--fg)]">{reservation.session.tour.title}</h2>
+          <p className="mt-1.5 font-mono text-xs text-[var(--fg-muted)]">{dateLabel(reservation.session.startsAtUtc)}</p>
+          <p className="font-mono text-xs text-[var(--fg-muted)]">Departs {timeLabel(reservation.session.startsAtUtc)} (NZ time)</p>
+          <div className="mt-5 space-y-2 border-t border-[var(--line)] pt-4">
             {lines.map((l, i) => (
               <div key={i} className="flex justify-between text-sm">
-                <span className="text-foreground/80">{l.qty} × {l.label}</span>
-                <span className="font-medium">{formatNZD(l.unitPriceCents * l.qty)}</span>
+                <span className="text-[var(--fg-muted)]">{l.qty} × {l.label}</span>
+                <span className="font-mono font-bold tabular-nums text-[var(--fg)]">{formatNZD(l.unitPriceCents * l.qty)}</span>
               </div>
             ))}
           </div>
-          <div className="mt-4 flex justify-between border-t border-[#202b2626] pt-4 text-lg font-bold text-brand-700">
-            <span>Total</span><span>{formatNZD(reservation.totalCents)}</span>
+          <div className="mt-4 flex justify-between border-t border-[var(--line)] pt-4 text-lg font-black text-[var(--fg)]">
+            <span>Total</span><span className="font-mono tabular-nums">{formatNZD(reservation.totalCents)}</span>
           </div>
           {/* GST is contained in the total shown above, never added to it. */}
           {gstGst && (
-            <div className="mt-2 flex justify-between text-xs text-foreground/75">
-              <span>Includes GST (15%)</span><span>{formatNZD(gstGst.gstCents)}</span>
+            <div className="mt-2 flex justify-between text-xs text-[var(--fg-muted)]">
+              <span>Includes GST (15%)</span><span className="font-mono tabular-nums">{formatNZD(gstGst.gstCents)}</span>
             </div>
           )}
-          <p className="mt-2 text-xs text-foreground/75">Charged in NZD. Seats held until {timeLabel(reservation.expiresAt)}.</p>
+          <p className="mt-3 rounded-xl bg-[var(--bg-soft)] p-3 text-xs text-[var(--fg-muted)]">
+            Charged in NZD. Seats held until {timeLabel(reservation.expiresAt)}.
+          </p>
         </div>
 
         {/* Payment */}
-        <div className="lg:order-1">
+        <div className="rounded-2xl border border-[var(--line)] bg-[var(--bg-paper)] p-6 shadow-sm sm:p-8 lg:order-1">
           <CheckoutForm
             reservationId={reservation.id}
             clientSecret={clientSecret}

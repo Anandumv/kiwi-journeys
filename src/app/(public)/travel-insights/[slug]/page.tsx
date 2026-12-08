@@ -1,5 +1,6 @@
 import { absoluteUrl, serializeJsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getPost, getSiteSettings } from "@/lib/content";
@@ -43,7 +44,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     datePublished: new Date(post.date).toISOString(),
     dateModified: new Date(post.date).toISOString(),
     image: absoluteUrl(SITE_URL, post.coverImage) ?? `${SITE_URL}/images/brand/Hero-Ocean-Alps.jpg`,
-    author: { "@type": "Person", name: "Kiwi Globe Tours Editorial", url: `${SITE_URL}/about` },
+    author: { "@type": "Person", name: `${s.name} Editorial`, url: `${SITE_URL}/about` },
     publisher: {
       "@type": "Organization",
       name: s.name,
@@ -52,59 +53,54 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     },
     mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
     articleBody: post.body.join(" "),
-    keywords: ["New Zealand travel", "South Island", "travel tips", "NZ tourism"],
-  };
-  const breadcrumbLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: "Travel Insights", item: `${SITE_URL}/travel-insights` },
-      { "@type": "ListItem", position: 3, name: post.title, item: pageUrl },
-    ],
   };
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbLd) }} />
-      <article className="mx-auto max-w-3xl px-4 py-20 sm:px-6">
-        <Link href="/travel-insights" className="text-sm font-semibold text-brand-600 hover:underline">← All insights</Link>
-        <time className="mt-6 block text-xs font-medium uppercase tracking-wider text-brand-700">
+      <article className="mx-auto max-w-3xl px-6 py-12 lg:py-16">
+        <Link href="/travel-insights" className="text-xs font-bold uppercase tracking-wider text-[var(--secondary)] hover:text-[var(--accent)]">
+          ← All travel guides
+        </Link>
+        <time className="mt-6 block font-mono text-xs font-medium uppercase tracking-wider text-[var(--fg-muted)]">
           {new Date(post.date).toLocaleDateString("en-NZ", { day: "numeric", month: "long", year: "numeric" })}
         </time>
-        <h1 className="mt-3 font-[family-name:var(--font-barlow-condensed)] text-6xl font-medium leading-none text-foreground text-balance sm:text-7xl">{post.title}</h1>
-        <div className="mt-8 space-y-5 text-lg leading-relaxed text-foreground/80">
-          {post.body.map((para, i) => <p key={i}>{para}</p>)}
+        <h1 className="h-xl mt-2 text-[var(--fg)]">
+          {post.title}
+        </h1>
+        {post.coverImage && (
+          <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[var(--line)] shadow-sm">
+            <Image
+              src={post.coverImage}
+              alt={post.title}
+              fill
+              priority
+              sizes="(max-width: 768px) 100vw, 768px"
+              className="object-cover"
+            />
+          </div>
+        )}
+        <div className="mt-8 space-y-5 text-base leading-relaxed text-[var(--fg-muted)] sm:text-lg">
+          {post.body.map((para, i) => (
+            <p key={i}>{para}</p>
+          ))}
         </div>
 
-        {/* Book a tour CTA */}
-        <div className="mt-14 border-t border-[#202b2626] py-10">
-          <p className="text-xs font-semibold uppercase tracking-widest text-brand-700">Ready to explore?</p>
-          <h2 className="mt-2 text-2xl font-medium text-foreground">
-            See New Zealand with {s.name}
-          </h2>
-          <p className="mt-3 text-sm text-foreground/75 max-w-md mx-auto">
-            Small groups, local guides, and day trips across the South Island. Free cancellation on most tours.
-          </p>
-          <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Link
-              href="/tours"
-              className="inline-block rounded-full bg-brand-600 px-7 py-3 text-sm font-semibold text-white hover:bg-brand-700 transition"
-            >
-              Browse all tours →
+        <div className="mt-14 flex flex-col justify-between gap-6 rounded-2xl border border-[var(--line)] bg-[var(--bg-soft)] p-6 sm:flex-row sm:items-end sm:p-8">
+          <div>
+            <h2 className="h-m text-[var(--fg)]">Plan New Zealand with {s.name}</h2>
+            <p className="mt-2 max-w-md text-sm text-[var(--fg-muted)]">
+              Book scheduled day tours online or ask our team to tailor a custom North &amp; South Island itinerary.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/tours" className="anz-btn anz-btn-solid">
+              Browse day tours
             </Link>
-            <Link
-              href="/contact"
-              className="inline-block rounded-full border border-[#202b2640] px-7 py-3 text-sm font-semibold text-brand-700 hover:bg-brand-100 transition"
-            >
-              Ask a question
+            <Link href="/private-tours" className="anz-btn anz-btn-ghost">
+              Plan a custom trip
             </Link>
           </div>
-        </div>
-
-        <div className="mt-8 border-t border-ivory-200 pt-6">
-          <Link href="/travel-insights" className="text-sm font-semibold text-brand-600 hover:underline">← Back to Travel Insights</Link>
         </div>
       </article>
     </>

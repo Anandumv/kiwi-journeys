@@ -175,14 +175,14 @@ export function BookingWidget({
   return (
     <div className="grid gap-6 lg:grid-cols-[1.05fr_1fr] lg:gap-8">
       {/* Calendar */}
-      <div className="border border-[#202b2626] bg-white p-5 sm:p-7">
-        <p className="mb-5 flex items-baseline gap-3 border-b border-[#202b2626] pb-4 text-[11px] font-semibold uppercase tracking-[.13em] text-foreground/75"><span className="font-[family-name:var(--font-display)] text-2xl tracking-normal text-foreground">01</span>Date</p>
+      <div className="rounded-[2px] border border-[var(--line)] bg-[var(--card-bg)] p-5 sm:p-7">
+        <p className="mb-5 flex items-baseline gap-3 border-b border-[var(--line)] pb-4 text-[11px] font-bold uppercase tracking-[.16em] text-[var(--accent)]"><span className="font-display text-2xl tracking-normal text-[var(--fg)]">01</span>Date</p>
         <div className="flex items-center justify-between">
-          <button onClick={() => changeMonth(-1)} disabled={monthIsPast} className="flex h-11 w-11 items-center justify-center border border-[#202b2640] text-lg text-foreground hover:border-foreground disabled:opacity-30" aria-label="Previous month">‹</button>
-          <h2 className="font-[family-name:var(--font-display)] text-3xl font-medium text-foreground" aria-live="polite">{MONTHS[month - 1]} {year}</h2>
-          <button onClick={() => changeMonth(1)} className="flex h-11 w-11 items-center justify-center border border-[#202b2640] text-lg text-foreground hover:border-foreground" aria-label="Next month">›</button>
+          <button onClick={() => changeMonth(-1)} disabled={monthIsPast} className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--line)] text-lg text-[var(--fg)] hover:border-[var(--accent)] disabled:opacity-30" aria-label="Previous month">‹</button>
+          <h2 className="font-display text-3xl font-normal text-[var(--fg)]" aria-live="polite">{MONTHS[month - 1]} {year}</h2>
+          <button onClick={() => changeMonth(1)} className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--line)] text-lg text-[var(--fg)] hover:border-[var(--accent)]" aria-label="Next month">›</button>
         </div>
-        <div className="mt-4 grid grid-cols-7 gap-1 text-center text-[11px] font-semibold uppercase tracking-[.08em] text-foreground/70">
+        <div className="mt-4 grid grid-cols-7 gap-1 text-center text-[11px] font-semibold uppercase tracking-[.08em] text-[var(--fg-muted)]">
           {WEEKDAYS.map((d) => <div key={d}>{d}</div>)}
         </div>
         <div className="mt-1 grid grid-cols-7 gap-1">
@@ -202,11 +202,11 @@ export function BookingWidget({
                 aria-pressed={isSelected}
                 onClick={() => pickDate(date)}
                 className={[
-                  "aspect-square text-sm tabular-nums transition",
-                  isSelected ? "bg-[#203c33] text-white font-semibold" : "",
-                  !isSelected && hasAvail ? "border border-[#203c33] font-semibold text-foreground hover:bg-[#203c33] hover:text-white" : "",
-                  !isSelected && canSelect && !hasAvail ? "border border-dashed border-[#202b2680] text-foreground/75 hover:border-foreground" : "",
-                  !canSelect ? "text-foreground/35 cursor-not-allowed" : "",
+                  "aspect-square rounded-[2px] text-sm tabular-nums transition",
+                  isSelected ? "bg-[var(--accent)] text-[var(--accent-fg)] font-bold" : "",
+                  !isSelected && hasAvail ? "border border-[var(--accent)] font-semibold text-[var(--fg)] hover:bg-[var(--accent)] hover:text-[var(--accent-fg)]" : "",
+                  !isSelected && canSelect && !hasAvail ? "border border-dashed border-[var(--line)] text-[var(--fg-muted)] hover:border-[var(--accent)]" : "",
+                  !canSelect ? "text-[var(--fg-dim)] cursor-not-allowed opacity-40" : "",
                 ].join(" ")}
                 title={hasAvail ? `${day.remaining} seats available` : canSelect ? "Sold out — join waitlist" : "Unavailable"}
               >
@@ -215,26 +215,26 @@ export function BookingWidget({
             );
           })}
         </div>
-        {availabilityError && <div role="alert" className="mt-3 text-sm text-red-700">{availabilityError} <button onClick={() => void fetchMonth()} className="font-semibold underline">Retry</button></div>}
-        {!loading && !availabilityError && Object.keys(days).length === 0 && <p className="mt-3 text-sm text-foreground/75">No departures available this month. Try the next month or contact us.</p>}
-        {loading && <p className="mt-3 text-center text-xs text-foreground/70">Loading availability…</p>}
-        <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#202b2626] pt-4 text-xs text-foreground/75">
-          <span className="flex items-center gap-2"><span className="h-3 w-3 border border-[#203c33]" /> Available</span>
-          <span className="flex items-center gap-2"><span className="h-3 w-3 bg-[#203c33]" /> Selected</span>
-          {tourId && <span className="flex items-center gap-2"><span className="h-3 w-3 border border-dashed border-[#202b2680]" /> Sold out · waitlist</span>}
+        {availabilityError && <div role="alert" className="mt-3 text-sm text-red-400">{availabilityError} <button onClick={() => void fetchMonth()} className="font-semibold underline">Retry</button></div>}
+        {!loading && !availabilityError && Object.keys(days).length === 0 && <p className="mt-3 text-sm text-[var(--fg-muted)]">No departures available this month. Try the next month or contact us.</p>}
+        {loading && <p className="mt-3 text-center text-xs text-[var(--fg-muted)]">Loading availability…</p>}
+        <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[var(--line)] pt-4 text-xs text-[var(--fg-muted)]">
+          <span className="flex items-center gap-2"><span className="h-3 w-3 border border-[var(--accent)]" /> Available</span>
+          <span className="flex items-center gap-2"><span className="h-3 w-3 bg-[var(--accent)]" /> Selected</span>
+          {tourId && <span className="flex items-center gap-2"><span className="h-3 w-3 border border-dashed border-[var(--line)]" /> Sold out · waitlist</span>}
         </div>
       </div>
 
       {/* Selection */}
-      <div ref={selectionRef} className="scroll-mt-20 border border-[#202b2626] bg-white p-5 sm:p-7 lg:sticky lg:top-24 lg:h-fit">
-        <p className="flex items-baseline gap-3 border-b border-[#202b2626] pb-4 text-[11px] font-semibold uppercase tracking-[.13em] text-foreground/75"><span className="font-[family-name:var(--font-display)] text-2xl tracking-normal text-foreground">02</span>Time &amp; guests</p>
-        <h2 className="mt-4 text-xl font-medium tracking-[-.02em] text-foreground">{title}</h2>
+      <div ref={selectionRef} className="scroll-mt-20 rounded-[2px] border border-[var(--line)] bg-[var(--card-bg)] p-5 sm:p-7 lg:sticky lg:top-24 lg:h-fit">
+        <p className="flex items-baseline gap-3 border-b border-[var(--line)] pb-4 text-[11px] font-bold uppercase tracking-[.16em] text-[var(--accent)]"><span className="font-display text-2xl tracking-normal text-[var(--fg)]">02</span>Time &amp; guests</p>
+        <h2 className="mt-4 font-display text-2xl font-normal text-[var(--fg)]">{title}</h2>
 
-        {!selectedDate && <p className="mt-2 text-sm text-foreground/75">Select a date to see departure times{tourId ? " or join a sold-out departure’s waitlist" : ""}.</p>}
+        {!selectedDate && <p className="mt-2 text-sm text-[var(--fg-muted)]">Select a date to see departure times{tourId ? " or join a sold-out departure’s waitlist" : ""}.</p>}
 
         {selectedDate && (
           <>
-            <p className="mt-4 text-sm font-medium text-foreground/75">{new Date(`${selectedDate}T12:00:00`).toLocaleDateString("en-NZ", { weekday: "long", day: "numeric", month: "long" })} · departure time</p>
+            <p className="mt-4 text-sm font-medium text-[var(--fg-muted)]">{new Date(`${selectedDate}T12:00:00`).toLocaleDateString("en-NZ", { weekday: "long", day: "numeric", month: "long" })} · departure time</p>
             <div className="mt-2 flex flex-wrap gap-2">
               {daySessions.map((s) => {
                 const soldout = s.remaining <= 0;
@@ -245,8 +245,8 @@ export function BookingWidget({
                     aria-pressed={s.sessionId === selectedSession}
                     onClick={() => pickSession(s.sessionId)}
                     className={[
-                      "min-h-11 border px-4 py-2 text-sm tabular-nums transition",
-                      s.sessionId === selectedSession ? "border-[#203c33] bg-[#203c33] text-white" : "border-[#202b2640] hover:border-foreground",
+                      "min-h-11 rounded-[2px] border px-4 py-2 text-sm tabular-nums transition",
+                      s.sessionId === selectedSession ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-fg)] font-bold" : "border-[var(--line)] text-[var(--fg)] hover:border-[var(--accent)]",
                       soldout && !tourId ? "opacity-40 cursor-not-allowed" : "",
                     ].join(" ")}
                   >
@@ -267,46 +267,46 @@ export function BookingWidget({
               />
             )}
 
-            {dayIsSoldOut && !activeSession && <p className="mt-3 text-sm text-brand-800">Select a departure time to join its waitlist.</p>}
+            {dayIsSoldOut && !activeSession && <p className="mt-3 text-sm text-[var(--accent)]">Select a departure time to join its waitlist.</p>}
             {activeSession && activeSession.remaining > 0 && (
               <>
                 {activeSession.remaining <= 4 && (
-                  <p className="mt-3 border-l-2 border-amber-600 pl-3 text-sm font-medium text-amber-800">
+                  <p className="mt-3 border-l-2 border-[var(--accent)] pl-3 text-sm font-medium text-[var(--accent)]">
                     {activeSession.remaining} seat{activeSession.remaining !== 1 ? "s" : ""} left on this departure.
                   </p>
                 )}
-                <p className="mt-6 text-sm font-medium text-foreground/75">Guests</p>
-                <div className="mt-2 border-t border-[#202b2626]">
+                <p className="mt-6 text-sm font-medium text-[var(--fg-muted)]">Guests</p>
+                <div className="mt-2 border-t border-[var(--line)]">
                   {priceOptions.map((po) => (
-                    <div key={po.id} className="flex items-center justify-between border-b border-[#202b2626] py-3">
+                    <div key={po.id} className="flex items-center justify-between border-b border-[var(--line)] py-3">
                       <div>
-                        <div className="text-sm font-medium text-foreground">{po.label}</div>
-                        <div className="text-xs text-foreground/75">{nzd(po.priceCents)}{po.seatsPerUnit > 1 ? ` · ${po.seatsPerUnit} seats` : ""}</div>
+                        <div className="text-sm font-medium text-[var(--fg)]">{po.label}</div>
+                        <div className="text-xs text-[var(--fg-muted)]">{nzd(po.priceCents)}{po.seatsPerUnit > 1 ? ` · ${po.seatsPerUnit} seats` : ""}</div>
                       </div>
                       <div className="flex items-center gap-3">
-                        <button onClick={() => setQuantity(po.id, -1)} className="h-11 w-11 border border-[#202b2640] text-lg text-foreground hover:border-foreground" aria-label={`Decrease ${po.label}`}>−</button>
-                        <span className="w-6 text-center text-sm font-semibold tabular-nums" aria-live="polite">{qty[po.id] ?? 0}</span>
-                        <button onClick={() => setQuantity(po.id, 1)} className="h-11 w-11 border border-[#202b2640] text-lg text-foreground hover:border-foreground" aria-label={`Increase ${po.label}`}>+</button>
+                        <button onClick={() => setQuantity(po.id, -1)} className="h-11 w-11 rounded-full border border-[var(--line)] text-lg text-[var(--fg)] hover:border-[var(--accent)]" aria-label={`Decrease ${po.label}`}>−</button>
+                        <span className="w-6 text-center text-sm font-semibold tabular-nums text-[var(--fg)]" aria-live="polite">{qty[po.id] ?? 0}</span>
+                        <button onClick={() => setQuantity(po.id, 1)} className="h-11 w-11 rounded-full border border-[var(--line)] text-lg text-[var(--fg)] hover:border-[var(--accent)]" aria-label={`Increase ${po.label}`}>+</button>
                       </div>
                     </div>
                   ))}
                 </div>
 
                 <div className="mt-5 flex items-baseline justify-between">
-                  <span className="text-sm text-foreground/75">Total (NZD)</span>
-                  <span className="font-[family-name:var(--font-display)] text-4xl font-medium tabular-nums text-foreground">{nzd(totalCents)}</span>
+                  <span className="text-sm text-[var(--fg-muted)]">Total (NZD)</span>
+                  <span className="font-display text-4xl font-normal tabular-nums text-[var(--fg)]">{nzd(totalCents)}</span>
                 </div>
-                {overCapacity && <p className="mt-2 text-sm text-red-600">Only {activeSession.remaining} seats left on this departure.</p>}
-                {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
+                {overCapacity && <p className="mt-2 text-sm text-red-400">Only {activeSession.remaining} seats left on this departure.</p>}
+                {error && <p className="mt-2 text-sm text-red-400">{error}</p>}
 
                 <button
                   onClick={onContinue}
                   disabled={!canContinue}
-                  className="mt-4 flex min-h-[52px] w-full items-center justify-center bg-[#203c33] px-6 font-semibold text-white transition hover:bg-[#315445] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="anz-btn anz-btn-solid mt-4 w-full justify-center disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {submitting ? "Reserving…" : "Continue to payment"}
                 </button>
-                <p className="mt-2 text-center text-xs text-foreground/75">Seats are held for a few minutes while you pay.</p>
+                <p className="mt-2 text-center text-xs text-[var(--fg-muted)]">Seats are held for a few minutes while you pay.</p>
               </>
             )}
           </>

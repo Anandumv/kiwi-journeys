@@ -43,7 +43,7 @@ export function UpdateNotesForm({
         {!canEdit && <span className="ml-2 text-xs font-normal text-foreground/75">(locked — within 48h of departure)</span>}
       </label>
       <textarea
-        className="mt-2 w-full rounded-lg border border-[#202b2640] px-3 py-2.5 text-sm focus:border-foreground focus:outline-none disabled:bg-ivory"
+        className="mt-2 w-full rounded-[2px] border border-[var(--line)] bg-[var(--card-bg)] px-3 py-2.5 text-base sm:text-sm text-[var(--fg)] focus:border-[var(--accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] disabled:bg-[var(--bg-soft)]"
         rows={3}
         value={notes}
         onChange={(e) => { setNotes(e.target.value); setSaved(false); }}
@@ -55,11 +55,11 @@ export function UpdateNotesForm({
           <button
             onClick={save}
             disabled={saving}
-            className="rounded-full bg-brand-600 px-5 py-2 text-sm font-semibold text-white transition hover:bg-brand-700 disabled:opacity-50"
+            className="anz-btn anz-btn-solid disabled:opacity-50"
           >
             {saving ? "Saving…" : "Save notes"}
           </button>
-          {saved && <span className="text-sm text-teal-700">Saved!</span>}
+          {saved && <span className="text-sm text-[var(--accent)]">Saved</span>}
           {error && <span className="text-sm text-red-600">{error}</span>}
         </div>
       )}
@@ -103,7 +103,7 @@ export function CancelRequestButton({
 
   if (done) {
     return (
-      <p className="rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm text-teal-800">
+      <p className="border border-[var(--line)] bg-[var(--bg-soft)] px-4 py-3 text-sm text-[var(--fg)]">
         Cancellation request sent. Our team will be in touch shortly.
       </p>
     );
@@ -119,14 +119,14 @@ export function CancelRequestButton({
           Request cancellation
         </button>
       ) : (
-        <div className="rounded-xl border border-red-100 bg-red-50/50 p-4 space-y-3">
+        <div className="border border-red-200 bg-red-50/60 p-4 space-y-3">
           <p className="text-sm font-medium text-foreground">Request cancellation</p>
           <p className="text-xs text-foreground/75">
             Refund policy: <strong>{pct} refund</strong> with {hoursUntilDeparture.toFixed(0)}h notice.
             Our team will confirm by email.
           </p>
           <textarea
-            className="w-full rounded-lg border border-[#202b2640] px-3 py-2 text-sm focus:outline-none"
+            className="w-full rounded-[2px] border border-[var(--line)] bg-[var(--card-bg)] px-3 py-2 text-base sm:text-sm text-[var(--fg)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             rows={2}
             placeholder="Reason (optional)"
             value={reason}
@@ -137,7 +137,7 @@ export function CancelRequestButton({
             <button
               onClick={submit}
               disabled={sending}
-              className="rounded-full bg-red-600 px-5 py-2 text-sm font-semibold text-white transition hover:bg-red-700 disabled:opacity-50"
+              className="inline-flex min-h-11 items-center justify-center rounded-full bg-red-700 px-5 py-2 text-sm font-medium text-white transition hover:bg-red-800 disabled:opacity-50"
             >
               {sending ? "Sending…" : "Confirm request"}
             </button>

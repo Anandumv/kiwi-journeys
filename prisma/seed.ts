@@ -8,21 +8,27 @@ import { generateSessions } from "../src/lib/availability";
 const prisma = new PrismaClient();
 
 const valueProps = [
-  { title: "Small-group day trips", body: "Fully guided days out in a small group, led by someone who actually lives here and knows the back roads." },
-  { title: "Day trips from Christchurch", body: "Explore the South Island and return the same day, with driving and timing handled for you." },
-  { title: "Cruise shore excursions", body: "Port-timed tours for cruise guests — ashore, out exploring, and back to the ship without the stress." },
-  { title: "Private & bespoke", body: "Your own driver-guide and a day shaped entirely around what you'd most like to see." },
+  { title: "Small-Group & Private", body: "Travel in comfortable small groups or your own private vehicle — never rushed on a 50-seat coach." },
+  { title: "Realistic Drive Times", body: "Itineraries built around actual New Zealand roads, daylight hours and weather flexibility." },
+  { title: "Transparent NZD Pricing", body: "Book scheduled day tours directly online or request an itemised written quote for multi-day routes." },
+  { title: "Local NZ Support", body: "Planned and operated on the ground in New Zealand with responsive support throughout your trip." },
 ];
 
-// Fresh, clearly-original sample testimonials (replace with real reviews later).
 const testimonials = [
   { name: "Maddy R.", country: "Australia", text: "Felt less like a tour and more like a day out with a local mate. Relaxed pace, no rushing, brilliant.", rating: 5, sortOrder: 0 },
-  { name: "Devon & Ana", country: "Canada", text: "The Akaroa dolphin swim was the highlight of our whole trip. The crew were calm, kind and clearly cared.", rating: 5, sortOrder: 1 },
-  { name: "Hiroshi T.", country: "Japan", text: "Small group, comfortable van, and a guide who knew exactly where the best light and fewest crowds were.", rating: 5, sortOrder: 2 },
+  { name: "Devon & Ana", country: "Canada", text: "Milford Sound and the alpine lakes were the highlight of our whole trip. Everything ran seamlessly.", rating: 5, sortOrder: 1 },
+  { name: "Hiroshi T.", country: "Japan", text: "Small group, comfortable vehicle, and a guide who knew exactly where the best light and fewest crowds were.", rating: 5, sortOrder: 2 },
 ];
 
 async function main() {
-  console.log("Seeding tours…");
+  console.log("Replacing/seeding tours…");
+  const activeSlugs = tours.map((t) => t.slug);
+  // Deactivate legacy tours not in the new catalog rather than deleting booked rows.
+  await prisma.tour.updateMany({
+    where: { slug: { notIn: activeSlugs } },
+    data: { isActive: false, featured: false },
+  });
+
   for (const [i, t] of tours.entries()) {
     const data = {
       code: t.code,
@@ -50,6 +56,7 @@ async function main() {
       departureWeekdays: t.departureWeekdays,
       capacityPerDeparture: t.capacityPerDeparture,
       sortOrder: i,
+      isActive: true,
     };
     const tour = await prisma.tour.upsert({
       where: { slug: t.slug },
@@ -65,24 +72,41 @@ async function main() {
       });
     }
 
-    const { created } = await generateSessions({
-      tourId: tour.id,
-      times: t.departureTimes,
-      weekdays: t.departureWeekdays,
-      capacity: t.capacityPerDeparture,
-      durationMins: t.durationMins,
-      horizonDays: 90,
-      closedMonths: t.closedMonths,
-    });
-    console.log(`  ${t.title}: ${t.priceOptions.length} options, ${created} new departures`);
+    if (t.priceFromCents > 0) {
+      await generateSessions({
+        tourId: tour.id,
+        times: t.departureTimes,
+        weekdays: t.departureWeekdays,
+        capacity: t.capacityPerDeparture,
+        durationMins: t.durationMins,
+        horizonDays: 90,
+        closedMonths: t.closedMonths,
+      });
+    }
   }
+  console.log(`  Seeded ${tours.length} tours.`);
 
   console.log("Seeding destinations…");
   for (const [i, d] of destinations.entries()) {
     await prisma.destination.upsert({
       where: { slug: d.slug },
-      create: { slug: d.slug, name: d.name, status: d.status, blurb: d.blurb, sortOrder: i },
-      update: { name: d.name, status: d.status, blurb: d.blurb, sortOrder: i },
+      create: {
+        slug: d.slug,
+        name: d.name,
+        status: d.status,
+        blurb: d.blurb,
+        intro: d.intro ?? null,
+        heroImage: d.heroImage ?? null,
+        sortOrder: i,
+      },
+      update: {
+        name: d.name,
+        status: d.status,
+        blurb: d.blurb,
+        intro: d.intro ?? null,
+        heroImage: d.heroImage ?? null,
+        sortOrder: i,
+      },
     });
   }
 
@@ -91,39 +115,32 @@ async function main() {
     await prisma.blogPost.upsert({
       where: { slug: p.slug },
       create: { slug: p.slug, title: p.title, date: new Date(p.date), excerpt: p.excerpt, body: p.body, published: true },
-      update: { title: p.title, date: new Date(p.date), excerpt: p.excerpt, body: p.body },
+      update: { title: p.title, date: new Date(p.date), excerpt: p.excerpt, body: p.body, published: true },
     });
   }
 
   console.log("Seeding testimonials…");
-  // Refresh testimonials so the rebrand copy applies on reseed.
   await prisma.testimonial.deleteMany({});
   for (const t of testimonials) await prisma.testimonial.create({ data: t });
 
   console.log("Seeding site settings…");
-  // Kiwi Globe Tours brand. Prices charged in NZD; INR shown via the currency switcher.
   const brand = {
-    name: site.name, // Kiwi Globe Tours
-    tagline: "South Island Day Tours",
-    description:
-      "Explore Aotearoa — relishing the wonders of New Zealand. Tailor-made coach, honeymoon, self-drive and South Island day tours, planned by people who know the country.",
+    name: site.name,
+    tagline: site.tagline,
+    description: site.description,
     phone: site.phone,
     phoneHref: site.phoneHref,
     email: site.email,
     address: site.address,
     currency: site.currency,
     logoImage: "/images/brand/Kiwi-Globe-Tours-NZ-resized.png",
-    heroImage: "/images/brand/Hero-Ocean-Alps.jpg",
-    footerTagline: "Small-group and private day trips, returning the same day.",
+    heroImage: "/images/brand/Queenstown-NZ.jpg",
+    footerTagline:
+      "Crafting curated journeys across Aotearoa with personalised stays, rentals, activities, transfers, and day tours.",
     social: site.social,
     nav: site.nav,
     valueProps,
-    stats: [
-      { value: "≤ 16", label: "Guests per departure" },
-      { value: "5", label: "South Island regions" },
-      { value: "100%", label: "Locally owned & run" },
-      { value: "365", label: "Days a year we run" },
-    ],
+    stats: site.stats,
     currencyRates: { NZD: 1, AUD: 0.92, USD: 0.6, GBP: 0.47, EUR: 0.56, INR: 51.5 },
   };
   await prisma.siteSetting.upsert({
@@ -135,25 +152,32 @@ async function main() {
   console.log("Seeding admin user…");
   const email = process.env.ADMIN_EMAIL || "admin@kiwijourneys.example";
   const password = process.env.ADMIN_PASSWORD || "changeme123";
-  console.log(`  using email: ${email}`);
   const passwordHash = await bcrypt.hash(password, 10);
   await prisma.adminUser.upsert({
     where: { email },
     create: { email, passwordHash, name: "Administrator", role: "owner" },
     update: { passwordHash },
   });
-  console.log(`  admin upserted: ${email}`);
 
   console.log("Done.");
 }
 
 function deriveDestinationSlug(dest: string): string {
   const d = dest.toLowerCase();
-  if (d.includes("akaroa")) return "akaroa";
-  if (d.includes("kaik")) return "kaikoura";
-  if (d.includes("waipara")) return "waipara";
-  if (d.includes("hanmer")) return "hanmer-springs";
-  if (d.includes("tekapo")) return "tekapo";
+  if (d.includes("queenstown") || d.includes("glenorchy") || d.includes("arrowtown") || d.includes("wānaka") || d.includes("wanaka")) return "queenstown";
+  if (d.includes("milford") || d.includes("doubtful") || d.includes("te anau")) return "milford";
+  if (d.includes("west coast") || d.includes("franz") || d.includes("greymouth") || d.includes("hokitika")) return "westcoast";
+  if (d.includes("marlborough") || d.includes("picton") || d.includes("blenheim")) return "marlborough";
+  if (d.includes("nelson") || d.includes("tasman")) return "tasman";
+  if (d.includes("auckland")) return "auckland";
+  if (d.includes("northland") || d.includes("paihia") || d.includes("bay of islands")) return "northland";
+  if (d.includes("rotorua")) return "rotorua";
+  if (d.includes("waitomo") || d.includes("hobbiton") || d.includes("coromandel") || d.includes("taup") || d.includes("hamilton")) return "waikato";
+  if (d.includes("taranaki")) return "taranaki";
+  if (d.includes("tongariro")) return "manawatu";
+  if (d.includes("hawke") || d.includes("napier")) return "hawkesbay";
+  if (d.includes("gisborne")) return "gisborne";
+  if (d.includes("wellington")) return "wellington";
   return "christchurch";
 }
 

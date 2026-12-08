@@ -38,15 +38,15 @@ export default function UnsubscribeClient({ e }: { e: string }) {
     return (
       <div className="mx-auto max-w-md px-4 py-24 text-center">
         <div className="text-5xl">✓</div>
-        <h1 className="mt-4 font-serif text-2xl font-semibold text-foreground">You&apos;ve been unsubscribed</h1>
+        <h1 className="mt-4 font-display text-3xl font-normal text-[var(--fg)]">You&apos;ve been unsubscribed</h1>
         <p className="mt-2 text-sm text-foreground/75">
           You won&apos;t receive any more marketing emails from us. We&apos;re sorry to see you go!
         </p>
         <Link
           href="/tours"
-          className="mt-6 inline-block text-sm font-semibold text-brand-600 hover:underline"
+          className="mt-6 inline-block text-sm font-semibold text-[var(--accent)] hover:underline"
         >
-          Browse our tours →
+          Browse our tours
         </Link>
       </div>
     );
@@ -54,7 +54,7 @@ export default function UnsubscribeClient({ e }: { e: string }) {
 
   return (
     <div className="mx-auto max-w-md px-4 py-24 text-center">
-      <h1 className="font-serif text-2xl font-semibold text-foreground">Unsubscribe</h1>
+      <h1 className="font-display text-3xl font-normal text-[var(--fg)]">Unsubscribe</h1>
       <p className="mt-2 text-sm text-foreground/75">
         Are you sure you want to unsubscribe from our newsletter?
       </p>
@@ -63,13 +63,13 @@ export default function UnsubscribeClient({ e }: { e: string }) {
         <button
           onClick={confirm}
           disabled={loading}
-          className="rounded-full bg-brand-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
+          className="anz-btn anz-btn-solid disabled:opacity-50"
         >
           {loading ? "Processing…" : "Yes, unsubscribe me"}
         </button>
         <Link
           href="/"
-          className="rounded-full border border-ivory-200 px-6 py-2.5 text-sm font-semibold hover:bg-ivory"
+          className="anz-btn anz-btn-ghost"
         >
           Cancel
         </Link>

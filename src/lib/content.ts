@@ -33,49 +33,54 @@ export type BlogPostItem = {
 };
 export type TestimonialItem = { name: string; country: string; text: string; rating: number };
 
-// ── Static fallbacks ──────────────────────────────────────────────────────────
 const STATIC_VALUE_PROPS = [
-  { title: "Small-group day trips", body: "Fully guided days out in a small group, led by someone who actually lives here and knows the back roads." },
-  { title: "Day trips from Christchurch", body: "Explore the South Island and return the same day, with driving and timing handled for you." },
-  { title: "Cruise shore excursions", body: "Port-timed tours for cruise guests — ashore, out exploring, and back to the ship without the stress." },
-  { title: "Private & bespoke", body: "Your own driver-guide and a day shaped entirely around what you'd most like to see." },
+  { title: "Small-Group & Private", body: "Travel in comfortable small groups or your own private vehicle — never rushed on a 50-seat coach." },
+  { title: "Realistic Drive Times", body: "Itineraries built around actual New Zealand roads, daylight hours and weather flexibility." },
+  { title: "Transparent NZD Pricing", body: "Book scheduled day tours directly online or request an itemised written quote for multi-day routes." },
+  { title: "Local NZ Support", body: "Planned and operated on the ground in New Zealand with responsive support throughout your trip." },
 ];
 
 const DEFAULT_SETTINGS: SiteSettings = {
   name: "Kiwi Globe Tours",
-  tagline: "South Island Day Tours",
-  description: "Small-group South Island day tours from Christchurch — Akaroa, Kaikōura, Hanmer Springs, Waipara Valley and more. Expert local guides, max 16 guests, free cancellation.",
+  tagline: "New Zealand Travel Packages & Tours",
+  description:
+    "Custom New Zealand travel packages and day tours across both islands — personalised itineraries, stays, transfers and on-ground support from a New Zealand-based team.",
   logoImage: "/images/brand/Kiwi-Globe-Tours-NZ-resized.png",
   phone: "+64 27 230 5342",
   phoneHref: "tel:+64272305342",
   email: "sales@kiwiglobetours.co.nz",
   address: "New Zealand",
   currency: "NZD",
-  heroImage: "/images/brand/Hero-Ocean-Alps.jpg",
-  footerTagline: "Small-group and private day trips, returning the same day.",
-  social: {},
-  stats: [],
+  heroImage: "/images/brand/hero-aotearoa.jpg",
+  footerTagline:
+    "Small-group and private day trips around New Zealand.",
+  social: {
+    facebook: "https://www.facebook.com/share/193YYJk3ib/",
+    instagram: "https://www.instagram.com/kiwiglobetours?igsh=MTc2Y29vZDBiYW03aw==",
+  },
+  stats: [
+    { value: "15", label: "Regions across both islands" },
+    { value: "80+", label: "Day tours & scenic routes" },
+    { value: "100%", label: "New Zealand owned & run" },
+    { value: "365", label: "Days a year we plan & run" },
+  ],
   nav: [
-    { href: "/", label: "Home" },
-    { href: "/tours", label: "Tours" },
-    { href: "/destinations", label: "Destinations" },
-    { href: "/sustainability", label: "Sustainability" },
-    { href: "/about", label: "About" },
-    { href: "/cruise-excursions", label: "Cruise Excursions" },
-    { href: "/contact", label: "Contact" },
+    { href: "/tours", label: "Day Tours" },
+    { href: "/regions", label: "Regions" },
+    { href: "/private-tours", label: "Private tours" },
+    { href: "/travel-insights", label: "Guides" },
   ],
   valueProps: STATIC_VALUE_PROPS,
   currencyRates: { NZD: 1, AUD: 0.92, USD: 0.6, GBP: 0.47, EUR: 0.56, INR: 51.5 },
 };
 
 const staticDestinationItems: DestinationItem[] = staticDestinations.map((d) => ({
-  slug: d.slug, name: d.name, status: d.status, blurb: d.blurb, intro: null, heroImage: null,
+  slug: d.slug, name: d.name, status: d.status, blurb: d.blurb, intro: d.intro ?? null, heroImage: d.heroImage ?? null,
 }));
 const staticPostItems: BlogPostItem[] = staticPosts.map((p) => ({
-  slug: p.slug, title: p.title, date: new Date(p.date).toISOString(), excerpt: p.excerpt, body: p.body, coverImage: null,
+  slug: p.slug, title: p.title, date: new Date(p.date).toISOString(), excerpt: p.excerpt, body: p.body, coverImage: p.coverImage ?? null,
 }));
 
-// ── Mapping ───────────────────────────────────────────────────────────────────
 type DbTour = Awaited<ReturnType<typeof fetchToursRaw>>[number];
 function toTour(t: DbTour): Tour {
   return {
@@ -98,7 +103,6 @@ function fetchToursRaw() {
   });
 }
 
-// ── Getters (DB with static fallback) ───────────────────────────────────────────
 export async function getTours(): Promise<Tour[]> {
   try {
     const rows = await fetchToursRaw();

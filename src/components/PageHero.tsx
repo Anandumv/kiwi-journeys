@@ -6,7 +6,8 @@ export function PageHero({
   subtitle,
   eyebrow,
   image = "/images/general/arthurs-pass-landscape.jpg",
-  caption = "South Island, New Zealand",
+  caption = "Aotearoa, New Zealand",
+  plain = false,
   compact = false,
 }: {
   title: string;
@@ -14,23 +15,35 @@ export function PageHero({
   eyebrow?: string;
   image?: string;
   caption?: string;
-  /** Listing pages: keep the first results within the first phone screen. */
+  plain?: boolean;
   compact?: boolean;
 }) {
+  if (plain) {
+    return (
+      <section className={styles.hero} aria-labelledby="page-heading">
+        <header className={styles.mast} style={{ borderBottom: "none" }}>
+          {eyebrow && <p className={styles.top}>{eyebrow}</p>}
+          <h1 id="page-heading" className={`${styles.title} ${eyebrow ? "mt-1.5" : ""}`}>
+            {title}
+          </h1>
+          {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
+        </header>
+      </section>
+    );
+  }
   return (
     <section className={compact ? `${styles.hero} ${styles.compact}` : styles.hero} aria-labelledby="page-heading">
       <div className={styles.inner}>
         <div className={styles.copy}>
-          <p className={styles.top}>{eyebrow || "South Island / New Zealand"}</p>
+          {eyebrow ? <p className={styles.top}>{eyebrow}</p> : <span />}
           <div className={styles.body}>
             <h1 id="page-heading" className={styles.title}>{title}</h1>
             {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
           </div>
-          <p className={styles.foot}>Kiwi Globe Tours · Christchurch</p>
+          <span />
         </div>
         <div className={styles.media}>
-          <Image src={image} alt="" fill priority sizes="(max-width: 800px) 100vw, 58vw" className={styles.image} />
-          <span className={styles.caption}>{caption}</span>
+          <Image src={image} alt={caption} fill priority sizes="(max-width: 800px) 100vw, 58vw" className={styles.image} />
         </div>
       </div>
     </section>

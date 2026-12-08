@@ -4,8 +4,29 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Logo } from "./Logo";
+import styles from "./Header.module.css";
 
 type NavItem = { href: string; label: string };
+
+const DEFAULT_NAV: NavItem[] = [
+  { href: "/tours", label: "Day Tours" },
+  { href: "/tours/multi-day-tours", label: "Multi-Day" },
+  { href: "/regions", label: "Regions" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact us" },
+];
+
+const DRAWER_DESCRIPTIONS: Record<string, string> = {
+  "/tours": "Small-group day excursions across North & South Islands",
+  "/tours/multi-day-tours": "Curated multi-day regional journeys & scenic loops",
+  "/regions": "Explore key destinations across Aotearoa New Zealand",
+  "/private-tours": "Bespoke private vehicles, routes & custom timing",
+  "/travel-insights": "Practical local field guides & seasonal notes",
+  "/cruise-excursions": "Port-timed shore trips for visiting cruise ships",
+  "/about": "Our New Zealand team, standards & values",
+  "/faq": "Answers on pickup windows, luggage & cancellations",
+  "/contact": "Speak directly with our New Zealand operations team",
+};
 
 export function Header({
   name,
@@ -21,89 +42,177 @@ export function Header({
   phoneHref?: string | null;
 }) {
   const [open, setOpen] = useState(false);
-
+  const [theme, setTheme] = useState<"dark" | "light">("light");
   const pathname = usePathname();
   const menuButton = useRef<HTMLButtonElement>(null);
-  useEffect(() => { setOpen(false); }, [pathname]);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    const current = document.documentElement.getAttribute("data-theme");
+    if (current === "light" || current === "dark") setTheme(current);
+  }, []);
+
   useEffect(() => {
     if (!open) return;
+    document.body.style.overflow = "hidden";
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") { setOpen(false); menuButton.current?.focus(); }
+      if (event.key === "Escape") {
+        setOpen(false);
+        menuButton.current?.focus();
+      }
     };
     document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      document.removeEventListener("keydown", onKeyDown);
+    };
   }, [open]);
 
-  // A solid navigation bar stays legible over the carriage interior and scenery.
-  const solid = true;
+  function toggleTheme() {
+    const next = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    document.documentElement.setAttribute("data-theme", next);
+    try {
+      localStorage.setItem("kgt-theme", next);
+    } catch {
+      /* ignore storage restrictions */
+    }
+  }
+
+  const navLinks = (nav.length > 0 ? nav : DEFAULT_NAV).filter((item) => item.href !== "/");
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        solid ? "border-b border-[#202b2620] bg-[#f8f8f3]/92 backdrop-blur-md" : "bg-gradient-to-b from-black/40 to-transparent"
-      }`}
-    >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6">
-        <Logo name={name} logoImage={logoImage} light={!solid} />
-        <nav aria-label="Main navigation" className="hidden items-center gap-6 xl:flex">
-          {nav.filter((item) => item.href !== "/").map((item) => {
-            const active = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                className={`text-sm font-medium transition-colors ${
-                  solid ? (active ? "text-foreground underline decoration-1 underline-offset-[6px]" : "text-foreground/70 hover:text-foreground") : "text-white/90 hover:text-white"
-                }`}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-          {phone && phoneHref && (
-            <a
-              href={phoneHref}
-              className={`border-l border-[#202b2626] pl-6 text-sm font-medium tabular-nums transition-colors ${solid ? "text-foreground/70 hover:text-foreground" : "text-white/90 hover:text-white"}`}
+    <>
+      <header className={styles.chrome}>
+        <div className={styles.inner}>
+          <div className={styles.brand}>
+            <Logo name={name} logoImage={logoImage} light={theme === "dark"} />
+          </div>
+
+          <nav aria-label="Main navigation" className={styles.nav}>
+            {navLinks.map((item) => {
+              const active =
+                pathname === item.href ||
+                (item.href !== "/" && !item.href.includes("#") && pathname.startsWith(item.href));
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`${styles.navLink} ${active ? styles.navLinkActive : ""}`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className={styles.right}>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className={styles.themeToggle}
+              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
             >
-              {phone}
-            </a>
-          )}
-          <Link
-            href="/tours"
-            className={`px-5 py-2.5 text-sm font-semibold transition ${
-              solid ? "bg-[#203c33] text-white hover:bg-[#315445]" : "bg-white text-brand-800 hover:bg-white/90"
-            }`}
-          >
-            Book a Tour
-          </Link>
-        </nav>
-        <button
-          ref={menuButton}
-          className={`rounded-md p-3 xl:hidden ${solid ? "text-brand-800" : "text-white"}`}
-          onClick={() => setOpen((v) => !v)}
-          aria-label="Toggle menu"
-          aria-expanded={open}
-          aria-controls="mobile-navigation"
-        >
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            {open ? <path d="M6 6l12 12M6 18L18 6" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-          </svg>
-        </button>
-      </div>
-      {open && (
-        <nav id="mobile-navigation" aria-label="Mobile navigation" className="h-[calc(100dvh-4.25rem)] overflow-y-auto border-t border-[#202b2620] bg-[#f8f8f3] px-5 pb-8 pt-4 xl:hidden">
-          {nav.map((item) => (
-            <Link key={item.href} href={item.href} aria-current={pathname === item.href || (item.href !== "/" && pathname.startsWith(`${item.href}/`)) ? "page" : undefined} onClick={() => setOpen(false)} className="block border-b border-[#202b2620] py-3 font-[family-name:var(--font-display)] text-[40px] font-medium leading-none tracking-[-.02em] text-foreground aria-[current=page]:text-brand-700">
-              {item.label}
+              {theme === "dark" ? (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                </svg>
+              ) : (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+              )}
+            </button>
+
+            <Link href="/private-tours" className={styles.cta}>
+              Plan your trip
             </Link>
-          ))}
-          <Link href="/tours" onClick={() => setOpen(false)} className="mt-6 flex min-h-12 items-center justify-between bg-[#203c33] px-5 text-sm font-semibold text-white">
-            Book a Tour <span aria-hidden="true">↗</span>
-          </Link>
-          {phone && phoneHref && <a href={phoneHref} className="mt-4 block py-2 text-sm font-medium text-foreground/75">Call {phone}</a>}
-        </nav>
+
+            <button
+              ref={menuButton}
+              type="button"
+              className={styles.burger}
+              onClick={() => setOpen((v) => !v)}
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              aria-controls="mobile-navigation"
+            >
+              {open ? (
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="M18 6 6 18M6 6l12 12" />
+                </svg>
+              ) : (
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="M4 7h16M4 12h16M4 17h16" />
+                </svg>
+              )}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {open && (
+        <div id="mobile-navigation" className={styles.drawer}>
+          <nav aria-label="Mobile navigation" className={styles.drawerNav}>
+            {[
+              ...navLinks,
+              ...(navLinks.some((i) => i.href === "/about") ? [] : [{ href: "/about", label: "About" }]),
+              ...(navLinks.some((i) => i.href === "/faq") ? [] : [{ href: "/faq", label: "FAQ" }]),
+              ...(navLinks.some((i) => i.href === "/contact") ? [] : [{ href: "/contact", label: "Contact" }]),
+            ].map((item) => {
+              const active =
+                pathname === item.href ||
+                (item.href !== "/" && !item.href.includes("#") && pathname.startsWith(item.href));
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className={`${styles.drawerItem} ${active ? styles.drawerItemActive : ""}`}
+                >
+                  <div>
+                    <div className={styles.drawerTitle}>{item.label}</div>
+                    {DRAWER_DESCRIPTIONS[item.href] && (
+                      <div className={styles.drawerDesc}>{DRAWER_DESCRIPTIONS[item.href]}</div>
+                    )}
+                  </div>
+                  <span aria-hidden="true" className={styles.drawerArrow}>→</span>
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className={styles.drawerCard}>
+            <div className="eyebrow">Speak with a specialist</div>
+            <p className="mt-1.5 text-sm leading-relaxed text-[var(--fg-muted)]">
+              Ask about departure availability, luggage space, or custom New Zealand routes.
+            </p>
+            <div className="mt-4 flex flex-col gap-3">
+              <Link
+                href="/private-tours"
+                onClick={() => setOpen(false)}
+                className="anz-btn anz-btn-solid w-full"
+              >
+                Plan your trip
+              </Link>
+              {phone && phoneHref && (
+                <a
+                  href={phoneHref}
+                  className="anz-btn anz-btn-ghost w-full font-mono text-xs"
+                >
+                  Call {phone}
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
       )}
-    </header>
+    </>
   );
 }

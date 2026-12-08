@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     title: "Cruise Shore Excursions — Lyttelton & Akaroa | Kiwi Globe Tours",
     description: "Shore excursions timed around your ship's schedule. ",
     url: `${SITE_URL}/cruise-excursions`,
-    images: [{ url: "/images/general/kaikoura-whale-watch.jpg", width: 1200, height: 630, alt: "Cruise Shore Excursions New Zealand" }],
+    images: [{ url: "/images/tours/akaroa-swim-with-dolphins/7395a4_4a8fe75394104798b8b10a3092051971-mv2_3.jpg", width: 1200, height: 630, alt: "Cruise Shore Excursions New Zealand" }],
   },
   twitter: { card: "summary_large_image", title: "Cruise Shore Excursions | Kiwi Globe Tours", description: "Shore excursions timed around your ship's schedule. " },
 };
@@ -63,25 +63,33 @@ export default async function CruisePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(serviceLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbLd) }} />
-      <PageHero title="Cruise Shore Excursions" subtitle="Plan a day ashore around your ship’s port call." image="/images/tours/akaroa-day-tour/7395a4_1eeaa091aa3b4f77b03d91a41ae8743e-mv2_4.jpg"
-        caption="Akaroa Harbour"
-      />
-      <section className="mx-auto max-w-3xl px-4 py-12 sm:px-6 text-foreground/80 leading-relaxed">
-        <p>
-          Calling at Lyttelton or Akaroa? Our shore excursions are timed around your ship&apos;s
-          schedule, with pickup and return timed for your ship. Explore Christchurch, swim
-          with rare Hector&apos;s dolphins, or take in the alpine scenery — all in a day.
-        </p>
-        <p className="mt-3 text-sm text-foreground/75">
-          Travelling as a group from a cruise line? <Link href="/contact" className="font-semibold text-brand-600 hover:underline">Contact us</Link> for tailored group rates.
-        </p>
-      </section>
-      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6">
-        <h2 className="font-serif text-3xl font-semibold text-foreground">Popular with cruise guests</h2>
-        <div className="mt-8 grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
-          {picks.map((t) => <TourCard key={t.slug} tour={t} />)}
+      <PageHero plain eyebrow="Port Shore Trips" title="Cruise Shore Excursions" subtitle="Plan a day ashore timed around your ship’s port call in Lyttelton or Akaroa." />
+      <div className="mx-auto max-w-[1280px] px-6 py-12 lg:px-10">
+        <div className="max-w-3xl rounded-2xl border border-[var(--line)] bg-[var(--bg-soft)] p-6 leading-relaxed text-[var(--fg-muted)]">
+          <p>
+            Calling at Lyttelton or Akaroa? Our shore excursions are timed around your ship&apos;s
+            schedule, with pickup and return planned to match port calls. Explore Christchurch, swim
+            with rare Hector&apos;s dolphins, or take in the alpine scenery in a single day.
+          </p>
+          <p className="mt-3 text-sm text-[var(--fg-muted)]">
+            Travelling as a group from a cruise line?{" "}
+            <Link href="/contact" className="font-bold text-[var(--secondary)] underline underline-offset-4 hover:text-[var(--accent)]">
+              Contact us
+            </Link>{" "}
+            for tailored group rates.
+          </p>
         </div>
-      </section>
+
+        <section className="pt-12">
+          <span className="eyebrow">Canterbury &amp; Banks Peninsula</span>
+          <h2 className="h-l mt-1.5 text-[var(--fg)]">
+            Popular with cruise guests
+          </h2>
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {picks.map((t) => <TourCard key={t.slug} tour={t} />)}
+          </div>
+        </section>
+      </div>
     </>
   );
 }

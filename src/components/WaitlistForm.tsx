@@ -55,9 +55,9 @@ export function WaitlistForm({ tourId, sessionId, dateLabel, defaultSeats = 1 }:
 
   if (state === "done") {
     return (
-      <div role="status" className="mt-4 rounded-lg border border-[#202b2640] bg-[#eeede6] px-4 py-3">
-        <p className="text-sm font-semibold text-foreground">You&rsquo;re on the waitlist.</p>
-        <p className="mt-1 text-sm text-foreground/75">
+      <div role="status" className="mt-4 border border-[var(--accent)] bg-[var(--bg-soft)] px-4 py-3">
+        <p className="text-sm font-semibold text-[var(--fg)]">You&rsquo;re on the waitlist.</p>
+        <p className="mt-1 text-sm text-[var(--fg-muted)]">
           We&rsquo;ll email {email} if a seat opens up{dateLabel ? ` on ${dateLabel}` : ""}. Joining the
           waitlist doesn&rsquo;t charge you or hold a seat.
         </p>
@@ -65,14 +65,14 @@ export function WaitlistForm({ tourId, sessionId, dateLabel, defaultSeats = 1 }:
     );
   }
 
-  const field = "w-full rounded-lg border border-[#202b2640] bg-white px-3 py-2 text-sm";
+  const field = "w-full border border-[var(--line)] bg-[var(--bg)] px-3 py-2 text-base sm:text-sm text-[var(--fg)] focus:border-[var(--accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]";
 
   return (
-    <form onSubmit={onSubmit} className="mt-4 rounded-lg border border-[#202b2640] bg-[#eeede6]/60 p-4">
-      <p className="text-sm font-semibold text-foreground">
+    <form onSubmit={onSubmit} className="mt-4 border border-[var(--line)] bg-[var(--bg-soft)] p-4">
+      <p className="text-sm font-semibold text-[var(--fg)]">
         Sold out{dateLabel ? ` on ${dateLabel}` : ""} — join the waitlist
       </p>
-      <p className="mt-1 text-sm text-foreground/75">
+      <p className="mt-1 text-sm text-[var(--fg-muted)]">
         We&rsquo;ll email you if a seat frees up. No payment, and no seat is held.
       </p>
 
@@ -102,7 +102,7 @@ export function WaitlistForm({ tourId, sessionId, dateLabel, defaultSeats = 1 }:
       {error && <p role="alert" className="mt-3 text-sm font-medium text-red-700">{error}</p>}
 
       <button type="submit" disabled={state === "sending"}
-        className="mt-4 w-full rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-700 disabled:opacity-60">
+        className="anz-btn anz-btn-solid mt-4 w-full justify-center disabled:opacity-60">
         {state === "sending" ? "Joining…" : "Join the waitlist"}
       </button>
     </form>

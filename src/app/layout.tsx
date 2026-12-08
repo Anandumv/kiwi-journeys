@@ -1,43 +1,46 @@
 import { serializeJsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
-import { Geist, Barlow_Condensed } from "next/font/google";
+import { Lato, Source_Code_Pro } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { getSiteSettings } from "@/lib/content";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"], display: "swap" });
+const lato = Lato({
+  variable: "--font-lato",
+  weight: ["400", "700", "900"],
+  subsets: ["latin"],
+  display: "swap",
+});
 
-const barlowCondensed = Barlow_Condensed({ variable: "--font-barlow-condensed", weight: ["500", "600"], subsets: ["latin"], display: "swap" });
+const sourceCodePro = Source_Code_Pro({
+  variable: "--font-source-code-pro",
+  weight: ["500", "700"],
+  subsets: ["latin"],
+  display: "swap",
+});
 
 const SITE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://kiwiglobetours.co.nz";
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSiteSettings();
-  const ogImage = s.heroImage || "/images/brand/Hero-Ocean-Alps.jpg";
+  const ogImage = s.heroImage || "/images/brand/hero-aotearoa.jpg";
   return {
     metadataBase: new URL(SITE_URL),
     title: { default: `${s.name} — ${s.tagline}`, template: `%s | ${s.name}` },
     description: s.description,
     keywords: [
       "New Zealand day tours",
+      "New Zealand travel packages",
+      "North Island tours",
       "South Island tours",
+      "Queenstown tours",
+      "Auckland day trips",
       "Christchurch day trips",
-      "NZ tour operator",
-      "small group tours New Zealand",
-      "Akaroa day tour from Christchurch",
-      "Kaikōura wildlife tour",
-      "Hanmer Springs day trip",
-      "Waipara Valley wine tour",
-      "Akaroa scenic day tour",
-      "swim with dolphins Akaroa",
-      "whale watching Kaikōura",
-      "best day trips from Christchurch",
-      "South Island guided tours",
-      "free cancellation New Zealand tours",
-      "shore excursions Lyttelton Akaroa",
-      "Canterbury day tours",
-      "Banks Peninsula tours",
-      "family day tours South Island",
+      "Milford Sound tours",
+      "Hobbiton and Rotorua tours",
+      "Aoraki Mount Cook tours",
+      "Lake Tekapo tours",
+      "tailor-made New Zealand holidays",
     ],
     authors: [{ name: s.name, url: SITE_URL }],
     creator: s.name,
@@ -50,7 +53,7 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: s.name,
       url: SITE_URL,
       locale: "en_NZ",
-      images: [{ url: ogImage, width: 1200, height: 630, alt: `${s.name} — New Zealand Day Tours` }],
+      images: [{ url: ogImage, width: 1200, height: 630, alt: `${s.name} — New Zealand Tours & Travel Packages` }],
     },
     twitter: {
       card: "summary_large_image",
@@ -65,7 +68,6 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const s = await getSiteSettings();
   const abs = (p?: string | null) => (p ? (p.startsWith("http") ? p : `${SITE_URL}${p}`) : undefined);
 
-  // Site-wide structured data — TravelAgency + WebSite with sitelinks search box.
   const orgLd = {
     "@context": "https://schema.org",
     "@type": ["TravelAgency", "LocalBusiness"],
@@ -81,8 +83,10 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     currenciesAccepted: "NZD",
     paymentAccepted: "Credit Card",
     areaServed: [
-      { "@type": "State", name: "Canterbury", addressCountry: "NZ" },
       { "@type": "Country", name: "New Zealand" },
+      { "@type": "State", name: "Canterbury", addressCountry: "NZ" },
+      { "@type": "State", name: "Otago", addressCountry: "NZ" },
+      { "@type": "State", name: "Auckland", addressCountry: "NZ" },
     ],
     address: {
       "@type": "PostalAddress",
@@ -98,17 +102,9 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       opens: "08:00",
       closes: "18:00",
     }],
-    knowsAbout: [
-      "New Zealand Day Tours",
-      "South Island Tourism",
-      "Christchurch Tours",
-      "Akaroa Tours",
-      "Kaikōura Wildlife Tours",
-      "Hanmer Springs Tours",
-      "Small Group Tours New Zealand",
-    ],
-    sameAs: Object.values(s.social ?? {}).filter(Boolean),
+    sameAs: Object.values(s.social ?? {}).filter((u) => Boolean(u) && u !== "#"),
   };
+
   const siteLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -125,8 +121,18 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
 
   const ga4Id = process.env.NEXT_PUBLIC_GA4_ID;
   return (
-    <html lang="en" className={`${geistSans.variable} ${barlowCondensed.variable} h-full antialiased`}>
-      <body className="min-h-screen bg-ivory text-foreground">
+    <html
+      lang="en"
+      data-theme="light"
+      className={`${lato.variable} ${sourceCodePro.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
+      <body className="min-h-screen bg-[var(--bg)] text-[var(--fg)]">
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('kgt-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();`,
+          }}
+        />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(orgLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(siteLd) }} />
         {ga4Id && (

@@ -1,134 +1,124 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { SiteSettings } from "@/lib/content";
-import styles from "./HomeEditorial.module.css";
 
-/** A progressively enhanced hero: content and poster render on the server. */
-type WindowView = { label: string; image: string; href: string };
-export function CinematicHero({ settings, views = [] }: { settings: SiteSettings; views?: WindowView[] }) {
-  const [selectedView, setSelectedView] = useState(0);
-  const view = views[selectedView];
-  const [hasChosenView, setHasChosenView] = useState(false);
-  const sectionRef = useRef<HTMLElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [motionEnabled, setMotionEnabled] = useState(false);
-  const [videoReady, setVideoReady] = useState(false);
-  const [videoRequested, setVideoRequested] = useState(false);
+type View = { image: string; label: string; href: string };
 
-  useEffect(() => {
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setMotionEnabled(!preference.matches);
-    update();
-    preference.addEventListener("change", update);
-    return () => preference.removeEventListener("change", update);
-  }, []);
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-    if (!motionEnabled) {
-      section.style.setProperty("--journey-progress", "0");
-      return;
-    }
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const rect = section.getBoundingClientRect();
-      const distance = Math.max(1, rect.height - (section.firstElementChild?.getBoundingClientRect().height ?? window.innerHeight));
-      const progress = Math.min(1, Math.max(0, -rect.top / distance));
-      section.style.setProperty("--journey-progress", String(progress));
-    };
-    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
-    update();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-    };
-  }, [motionEnabled]);
-
-  useEffect(() => {
-    if (!motionEnabled || videoRequested) return;
-    const requestVideo = () => {
-      const rect = sectionRef.current?.getBoundingClientRect();
-      if (window.scrollY > 0 && rect && rect.bottom > 0) setVideoRequested(true);
-    };
-    requestVideo();
-    window.addEventListener("scroll", requestVideo, { passive: true });
-    return () => window.removeEventListener("scroll", requestVideo);
-  }, [motionEnabled, videoRequested]);
-
-  useEffect(() => {
-    if (!motionEnabled || !videoRequested || selectedView !== 0 || hasChosenView) return;
-    const section = sectionRef.current;
-    const video = videoRef.current;
-    if (!section || !video) return;
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      if (!Number.isFinite(video.duration) || video.seeking) return;
-      const rect = section.getBoundingClientRect();
-      const distance = Math.max(1, rect.height - (section.firstElementChild?.getBoundingClientRect().height ?? window.innerHeight));
-      const progress = Math.min(1, Math.max(0, -rect.top / distance));
-      const target = progress * Math.max(0, video.duration - 0.05);
-      if (Math.abs(video.currentTime - target) > 0.03) video.currentTime = target;
-    };
-    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    video.addEventListener("loadedmetadata", schedule);
-    video.addEventListener("seeked", schedule);
-    schedule();
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      video.removeEventListener("loadedmetadata", schedule);
-      video.removeEventListener("seeked", schedule);
-      video.pause();
-    };
-  }, [motionEnabled, videoRequested, selectedView, hasChosenView]);
+export function CinematicHero({
+  settings,
+  destinations,
+}: {
+  settings: SiteSettings;
+  destinations: string[];
+  views?: View[];
+}) {
+  const heroImage = settings.heroImage || "/images/brand/Hero-Ocean-Alps.jpg";
+  const headline = settings.tagline || "New Zealand Travel Packages & Day Tours";
+  const subhead =
+    settings.description ||
+    "Small-group day excursions and tailored private journeys across the North and South Islands.";
 
   return (
-    <section ref={sectionRef} aria-labelledby="home-title" className={styles.hero}>
-      <div className={styles.heroFrame}>
-        <div className={styles.carriageWindow} aria-hidden="true">
-          <div className={styles.carriageView}>
-        <Image src={view?.image || settings.heroImage || "/images/brand/Hero-Ocean-Alps.jpg"} alt="" fill priority fetchPriority="high" sizes="(max-width: 760px) 92vw, 100vw" className={styles.heroPhoto} />
-        {motionEnabled && videoRequested && selectedView === 0 && !hasChosenView && (
-          <video ref={videoRef} src="/videos/kiwi_mobile.mp4" muted playsInline preload="metadata" aria-hidden="true"
-            onLoadedData={() => setVideoReady(true)} onError={() => setVideoReady(false)}
-            className={`${styles.heroVideo} ${videoReady ? styles.videoReady : ""}`} />
-        )}
+    <div id="hero" className="relative bg-[var(--bg)]">
+      {/* Full-bleed Panorama Hero */}
+      <section className="relative flex min-h-[540px] items-center overflow-hidden bg-[#001F34] text-white lg:min-h-[600px]">
+        <Image
+          src={heroImage}
+          alt={headline}
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#001F34]/85 via-[#001F34]/55 to-[#001F34]/20"
+        />
+
+        <div className="relative z-10 mx-auto w-full max-w-[1280px] px-6 py-16 pb-24 lg:px-10 lg:py-24 lg:pb-28">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-sm">
+            <span className="h-2 w-2 rounded-full bg-[#D9AA64]" aria-hidden="true" />
+            Aotearoa New Zealand
+          </span>
+
+          <h1 className="mt-5 max-w-3xl font-display text-4xl font-black leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[56px]">
+            {headline}
+          </h1>
+
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#E8F1F5] sm:text-lg">
+            {subhead}
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <Link
+              href="/tours"
+              className="inline-flex min-h-12 items-center gap-2.5 rounded-full bg-white px-7 py-3 text-sm font-bold text-[#001F34] shadow-md transition hover:bg-[#5ED7FF]"
+            >
+              Explore Day Tours
+              <span aria-hidden="true">→</span>
+            </Link>
+            <Link
+              href="/private-tours"
+              className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/40 bg-white/10 px-6 py-3 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/20"
+            >
+              Plan a private trip
+            </Link>
           </div>
         </div>
-        <div className={styles.heroShade} />
-        {views.length > 1 && <div className={styles.windowControls}>
-          <p>Choose your view</p>
-          <div role="group" aria-label="Landscape view">
-            {views.map((item, index) => <button key={item.label} type="button" aria-pressed={selectedView === index} onClick={() => { setSelectedView(index); setHasChosenView(true); }}>{item.label}</button>)}
+      </section>
+
+      {/* Overlapping Floating Quick-Finder Bar */}
+      <div className="relative z-20 mx-auto -mt-10 max-w-[1280px] px-6 lg:px-10">
+        <form
+          action="/tours"
+          method="get"
+          className="grid grid-cols-1 gap-3.5 rounded-2xl border border-[var(--line)] bg-[var(--bg-paper)] p-4 shadow-lg md:grid-cols-12 md:items-end md:p-5"
+        >
+          <div className="md:col-span-5">
+            <label
+              htmlFor="hero-destination"
+              className="block text-xs font-bold uppercase tracking-wider text-[var(--fg-muted)]"
+            >
+              Destination
+            </label>
+            <select
+              id="hero-destination"
+              name="destination"
+              defaultValue=""
+              className="mt-1.5 min-h-11 w-full rounded-xl border border-[var(--line)] bg-[var(--bg)] px-3.5 py-2 text-base font-medium text-[var(--fg)] focus:border-[var(--secondary)] focus:outline-none sm:text-sm"
+            >
+              <option value="">All New Zealand regions</option>
+              {destinations.map((d) => (
+                <option key={d} value={d}>
+                  {d}
+                </option>
+              ))}
+            </select>
           </div>
-          <Link href={view.href}>Explore this day out <span aria-hidden="true">↗</span></Link>
-        </div>}
-        <div className={styles.scrollCue} aria-hidden="true"><span />Scroll into the landscape</div>
-        <div className={styles.heroTopline}>
-          <p>New Zealand / Small-group journeys</p>
-          <Link href="/private-tours">Private journeys ↗</Link>
-        </div>
-        <div className={styles.heroContent}>
-          <p className={styles.heroIntro}>Day tours & private trips from Christchurch</p>
-          <h1 id="home-title" className={styles.heroTitle}>Take the<br /><span>window seat.</span></h1>
-          <div className={styles.heroBottom}>
-            <p>Coastal roads, alpine towns and days on the water.<br />Come see our part of New Zealand.</p>
-            <Link href="/tours" className={styles.heroCta}>Find your day out <span aria-hidden="true">↗</span></Link>
+
+          <div className="md:col-span-4">
+            <label
+              htmlFor="hero-search"
+              className="block text-xs font-bold uppercase tracking-wider text-[var(--fg-muted)]"
+            >
+              Keyword or highlight
+            </label>
+            <input
+              id="hero-search"
+              name="q"
+              type="text"
+              placeholder="Milford Sound, Hobbiton, Aoraki…"
+              className="mt-1.5 min-h-11 w-full rounded-xl border border-[var(--line)] bg-[var(--bg)] px-3.5 py-2 text-base text-[var(--fg)] placeholder:text-[var(--fg-dim)] focus:border-[var(--secondary)] focus:outline-none sm:text-sm"
+            />
           </div>
-        </div>
+
+          <div className="md:col-span-3">
+            <button type="submit" className="anz-btn anz-btn-solid min-h-11 w-full">
+              Find tours
+            </button>
+          </div>
+        </form>
       </div>
-    </section>
+    </div>
   );
 }

@@ -11,9 +11,7 @@ export const metadata: Metadata = {
 export default function SustainabilityPage() {
   return (
     <>
-      <PageHero title="Sustainability" subtitle="How we work with local places, people and operators." image="/images/tours/akaroa-swim-with-dolphins/7395a4_4a8fe75394104798b8b10a3092051971-mv2_3.jpg"
-        caption="Hector's dolphins, Akaroa"
-      />
+      <PageHero plain title="Sustainability" subtitle="How we work with local places, people and operators." />
       <div className={editorial.wrap}>
         <EditorialSection number={1} label="Our commitment" title="The Tiaki Promise" id="tiaki">
           <div className={editorial.prose}>

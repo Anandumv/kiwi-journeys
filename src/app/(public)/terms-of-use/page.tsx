@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHero } from "@/components/PageHero";
 import { getSiteSettings } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -11,11 +12,14 @@ export default async function TermsPage() {
   const updated = "27 June 2026";
 
   return (
-    <article className="mx-auto max-w-3xl px-4 py-20 sm:px-6">
-      <h1 className="font-serif text-4xl font-semibold text-foreground">Terms &amp; Conditions</h1>
-      <p className="mt-2 text-sm text-foreground/75">Last updated: {updated}</p>
-
-      <div className="mt-8 space-y-8 text-foreground/80 leading-relaxed">
+    <>
+      <PageHero
+        plain
+        title="Terms & Conditions"
+        subtitle={`Last updated ${updated} · Bookings, cancellations & travel terms.`}
+      />
+      <article className="mx-auto max-w-4xl px-5 py-14 sm:px-8">
+        <div className="space-y-8 text-foreground/80 leading-relaxed">
         <section>
           <p>
             By booking a tour with {site.name} you agree to the following terms and conditions. Please read them
@@ -42,20 +46,20 @@ export default async function TermsPage() {
         <section>
           <h2 className="text-xl font-semibold text-foreground">2. Cancellation and refund policy</h2>
           <p className="mt-3">The following cancellation policy applies to all bookings:</p>
-          <div className="mt-4 overflow-hidden rounded-xl border border-[#202b2626]">
+          <div className="mt-4 overflow-hidden border border-[var(--line)]">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-[#202b2626] bg-[#eeede6]">
+                <tr className="border-b border-[var(--line)] bg-[var(--bg-soft)]">
                   <th className="px-4 py-3 text-left font-semibold text-foreground">Notice given</th>
                   <th className="px-4 py-3 text-left font-semibold text-foreground">Refund</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-brand-50">
+              <tbody className="divide-y divide-[var(--line)]">
                 <tr>
                   <td className="px-4 py-3">More than 72 hours before departure</td>
-                  <td className="px-4 py-3 font-medium text-teal-700">Full refund</td>
+                  <td className="px-4 py-3 font-medium text-[var(--accent)]">Full refund</td>
                 </tr>
-                <tr className="bg-[#eeede6]/40">
+                <tr className="bg-[var(--bg-soft)]/50">
                   <td className="px-4 py-3">24–72 hours before departure</td>
                   <td className="px-4 py-3 font-medium text-amber-800">50% refund</td>
                 </tr>
@@ -63,7 +67,7 @@ export default async function TermsPage() {
                   <td className="px-4 py-3">Less than 24 hours before departure</td>
                   <td className="px-4 py-3 font-medium text-red-700">No refund</td>
                 </tr>
-                <tr className="bg-[#eeede6]/40">
+                <tr className="bg-[var(--bg-soft)]/50">
                   <td className="px-4 py-3">No-show on the day</td>
                   <td className="px-4 py-3 font-medium text-red-700">No refund</td>
                 </tr>
@@ -72,9 +76,9 @@ export default async function TermsPage() {
           </div>
           <p className="mt-4 text-sm">
             To cancel or modify a booking, please contact us at{" "}
-            <a href={`mailto:${site.email}`} className="text-brand-600 underline">{site.email}</a>
+            <a href={`mailto:${site.email}`} className="text-[var(--accent)] underline">{site.email}</a>
             {site.phone && (
-              <> or <a href={site.phoneHref || `tel:${site.phone}`} className="text-brand-600 underline">{site.phone}</a></>
+              <> or <a href={site.phoneHref || `tel:${site.phone}`} className="text-[var(--accent)] underline">{site.phone}</a></>
             )}
             . The cancellation time is based on when we receive your request, not when it is sent.
           </p>
@@ -156,7 +160,7 @@ export default async function TermsPage() {
           <h2 className="text-xl font-semibold text-foreground">7. Privacy</h2>
           <p className="mt-3">
             Your personal information is handled in accordance with our{" "}
-            <a href="/privacy-policy" className="text-brand-600 underline">Privacy Policy</a> and the New Zealand Privacy
+            <a href="/privacy-policy" className="text-[var(--accent)] underline">Privacy Policy</a> and the New Zealand Privacy
             Act 2020.
           </p>
         </section>
@@ -182,14 +186,15 @@ export default async function TermsPage() {
           <h2 className="text-xl font-semibold text-foreground">10. Contact</h2>
           <p className="mt-3">
             Questions about these terms? Contact us at{" "}
-            <a href={`mailto:${site.email}`} className="text-brand-600 underline">{site.email}</a>
+            <a href={`mailto:${site.email}`} className="text-[var(--accent)] underline">{site.email}</a>
             {site.phone && (
-              <> or <a href={site.phoneHref || `tel:${site.phone}`} className="text-brand-600 underline">{site.phone}</a></>
+              <> or <a href={site.phoneHref || `tel:${site.phone}`} className="text-[var(--accent)] underline">{site.phone}</a></>
             )}
             .
           </p>
         </section>
       </div>
     </article>
+    </>
   );
 }

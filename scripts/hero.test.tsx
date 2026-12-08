@@ -11,9 +11,11 @@ const { CinematicHero } = require('../src/components/CinematicHero');
 if (previousCssLoader) require.extensions['.css'] = previousCssLoader;
 else delete require.extensions['.css'];
 import type { SiteSettings } from '../src/lib/content';
-test('homepage headline and booking links exist before JavaScript runs',()=>{
- const html=renderToStaticMarkup(createElement(CinematicHero,{settings:{tagline:'Explore New Zealand',description:'A day to remember',heroImage:'/images/brand/Hero-Ocean-Alps.jpg'} as SiteSettings}));
+test('homepage headline and tour finder and private trip link exist before JavaScript runs',()=>{
+ const html=renderToStaticMarkup(createElement(CinematicHero,{views:[],destinations:["Akaroa"],settings:{tagline:'Explore New Zealand',description:'A day to remember',heroImage:'/images/brand/Hero-Ocean-Alps.jpg'} as SiteSettings}));
  assert.match(html,/<h1[\s>]/);
- assert.match(html,/href="\/tours"/);
+ assert.match(html,/action="\/tours"/);
+ assert.match(html,/name="destination"/);
+ assert.match(html,/>Akaroa<\/option>/);
  assert.match(html,/href="\/private-tours"/);
 });

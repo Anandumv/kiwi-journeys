@@ -36,7 +36,7 @@ export default function AccountLoginPage() {
   if (sent) {
     return (
       <TaskShell eyebrow="Sign in" title="Check your email">
-        <div className="flex h-14 w-14 items-center justify-center border border-[#202b2640]">
+        <div className="flex h-14 w-14 items-center justify-center border border-[var(--line)]">
           <svg aria-hidden="true" className="h-7 w-7 text-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
           </svg>
@@ -67,7 +67,7 @@ export default function AccountLoginPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
-            className="w-full border border-[#202b2640] bg-white px-3 py-3 text-sm focus:border-foreground focus:outline-none"
+            className="w-full border border-[var(--line)] bg-[var(--card-bg)] px-3 py-3 text-base sm:text-sm focus:border-[var(--accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
           />
         </div>
         {error && (
@@ -76,12 +76,12 @@ export default function AccountLoginPage() {
         <button
           type="submit"
           disabled={loading}
-          className="flex min-h-12 w-full items-center justify-center bg-[#203c33] px-6 font-semibold text-white transition hover:bg-[#315445] disabled:opacity-50"
+          className="anz-btn anz-btn-solid min-h-12 w-full justify-center disabled:opacity-50"
         >
           {loading ? "Sending link…" : "Send sign-in link"}
         </button>
       </form>
-      <p className="mt-8 border-t border-[#202b2626] pt-5 text-sm text-foreground/80">
+      <p className="mt-8 border-t border-[var(--line)] pt-5 text-sm text-foreground/80">
         Looking for a booking without signing in?{" "}
         <Link href="/booking/lookup" className="font-semibold text-foreground underline underline-offset-4">Find my booking</Link>
       </p>

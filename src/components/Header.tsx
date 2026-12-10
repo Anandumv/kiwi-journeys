@@ -18,6 +18,7 @@ const DEFAULT_NAV: NavItem[] = [
 
 const DRAWER_DESCRIPTIONS: Record<string, string> = {
   "/tours": "Small-group day excursions across North & South Islands",
+  "/self-drive-tours": "5-to-12-day NZ Tourism style self-drive & fly packages",
   "/tours/multi-day-tours": "Curated multi-day regional journeys & scenic loops",
   "/regions": "Explore key destinations across Aotearoa New Zealand",
   "/private-tours": "Bespoke private vehicles, routes & custom timing",
@@ -162,6 +163,7 @@ export function Header({
           <nav aria-label="Mobile navigation" className={styles.drawerNav}>
             {[
               ...navLinks,
+              ...(navLinks.some((i) => i.href === "/self-drive-tours") ? [] : [{ href: "/self-drive-tours", label: "Self-Drive Packages" }]),
               ...(navLinks.some((i) => i.href === "/about") ? [] : [{ href: "/about", label: "About" }]),
               ...(navLinks.some((i) => i.href === "/faq") ? [] : [{ href: "/faq", label: "FAQ" }]),
               ...(navLinks.some((i) => i.href === "/contact") ? [] : [{ href: "/contact", label: "Contact" }]),

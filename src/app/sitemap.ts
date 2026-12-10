@@ -9,6 +9,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPaths = [
     "",
     "/tours",
+    "/self-drive-tours",
+    "/tours/multi-day-tours",
     "/regions",
     "/destinations",
     "/services",
@@ -38,6 +40,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const priorities: Record<string, number> = {
     "": 1.0,
     "/tours": 0.9,
+    "/self-drive-tours": 0.85,
+    "/tours/multi-day-tours": 0.85,
     "/regions": 0.85,
     "/services": 0.8,
     "/destinations": 0.75,

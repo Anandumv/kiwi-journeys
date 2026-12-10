@@ -98,6 +98,7 @@ export default async function HomePage() {
               {[
                 { href: "/regions?island=north", label: "North Island" },
                 { href: "/regions?island=south", label: "South Island" },
+                { href: "/self-drive-tours", label: "Self-Drive Packages" },
                 { href: "/tours/multi-day-tours", label: "Multi-Day Journeys" },
                 { href: "/cruise-excursions", label: "Cruise Shore Excursions" },
                 { href: "/private-tours", label: "Private Charters" },

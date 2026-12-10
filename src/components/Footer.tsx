@@ -36,6 +36,7 @@ export function Footer({
             <h2 className="text-xs font-bold uppercase tracking-wider text-white">Explore</h2>
             <nav aria-label="Footer navigation" className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-[#A5CAEE]">
               <Link href="/tours" className="transition-colors hover:text-white">Day Tours</Link>
+              <Link href="/self-drive-tours" className="transition-colors hover:text-white">Self-Drive</Link>
               <Link href="/tours/multi-day-tours" className="transition-colors hover:text-white">Multi-Day</Link>
               <Link href="/regions" className="transition-colors hover:text-white">Regions</Link>
               <Link href="/private-tours" className="transition-colors hover:text-white">Private Trips</Link>

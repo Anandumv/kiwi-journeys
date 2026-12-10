@@ -23,7 +23,11 @@ export function PrivateTourForm({ preselectedTour }: { preselectedTour?: string 
     message: preselectedTour ? `Interested in: ${preselectedTour}\n` : "",
   });
   const [selectedTours, setSelectedTours] = useState<string[]>(
-    preselectedTour ? ["North Island Tailor-Made Journey", "South Island Alpine & Milford Journey"].slice(0, 1) : [],
+    preselectedTour
+      ? preselectedTour.toLowerCase().includes("self")
+        ? ["Self-Drive Holiday Planning"]
+        : ["North Island Tailor-Made Journey"]
+      : [],
   );
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
